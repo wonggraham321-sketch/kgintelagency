@@ -1107,6 +1107,14 @@
           <h2 class="font-display text-2xl font-bold text-white mt-0.5">Assign Star Missions &amp; Review Submissions</h2>
         </div>
 
+        <div id="cmdSubmissionsPanel" class="glass-panel rounded-2xl p-6 space-y-3 border-l-4 border-l-emerald-400">
+          <div class="flex items-center justify-between gap-3">
+            <h3 class="font-display text-xl font-bold text-white">📥 Submissions waiting for your review</h3>
+            <span id="cmdSubmissionsCount" class="font-mono text-xs text-amber-300">0 WAITING</span>
+          </div>
+          <div id="cmdSubmissionsList" class="space-y-3"></div>
+        </div>
+
         <div id="demotionRequestsPanel" class="glass-panel rounded-2xl p-6 space-y-3 hidden">
           <h3 id="demotionPanelTitle" class="font-display text-xl font-bold text-white border-b border-slate-800 pb-2">Pending Demotion Requests</h3>
           <div id="demotionRequestsList" class="space-y-3"></div>
@@ -1168,7 +1176,10 @@
         </div>
 
         <div class="glass-panel rounded-2xl p-6 space-y-4">
-          <h3 class="font-display text-xl font-bold text-white">Active Missions &amp; Submissions Review</h3>
+          <div>
+            <h3 class="font-display text-xl font-bold text-white">📋 Missions in progress</h3>
+            <p class="font-mono text-[11px] text-slate-400 mt-0.5">One card per mission — every agent you assigned is listed inside it.</p>
+          </div>
           <div id="adminMissionReviewList" class="space-y-4"></div>
         </div>
       </section>
@@ -2250,7 +2261,7 @@
         welcome: { ...base.welcome, ...(raw.welcome || {}) },
         users: mergedUsers,
         deletedUserIds,
-        assignments: (Array.isArray(raw.assignments) ? raw.assignments : []).filter(a => a && SAFE_ID.test(String(a.id))),
+        assignments: (Array.isArray(raw.assignments) ? raw.assignments : []).filter(a => a && SAFE_ID.test(String(a.id)) && a.status !== "APPROVED"),
         resolutions: (Array.isArray(raw.resolutions) ? raw.resolutions : []).filter(r => r && SAFE_ID.test(String(r.id))),
         demotionRequests: (Array.isArray(raw.demotionRequests) ? raw.demotionRequests : []).filter(r => r && /^[A-Za-z0-9_.:-]{1,80}$/.test(String(r.id))).slice(-100),
         messages: mergedMessages,
@@ -2743,7 +2754,9 @@
           )
         : [];
       const pendingDemSig = user && isAdminUser(user) ? getPendingDemotionRequests().map(r => r.id).sort().join(",") : "";
-      const assignmentsSig = `${myActiveMissions.map(m => `${m.id}:${m.status}`).sort().join(",")}||${myOpenVotes.map(r => r.id).sort().join(",")}||${pendingDemSig}`;
+      const reviewQueue = getSubmissionsForReview(user);
+      const reviewSig = reviewQueue.map(a => `${a.id}:${a.submittedAt || 0}`).sort().join(",");
+      const assignmentsSig = `${myActiveMissions.map(m => `${m.id}:${m.status}`).sort().join(",")}||${myOpenVotes.map(r => r.id).sort().join(",")}||${pendingDemSig}||${reviewSig}`;
 
       const resPart = (appState.resolutions || [])
         .map(r => `${r.id}:${r.status}:${Object.keys(r.votes || {}).length}`)
@@ -2755,15 +2768,7 @@
         .join(",");
       const councilSig = `${resPart}||${seatsPart}`;
 
-      const cmdVisibleAssignments = (appState.assignments || []).filter(a => {
-        if (a.status !== "SUBMITTED") return false;
-        if (!user || isAdminUser(user)) return true;
-        if (isJuniorAdminUser(user)) {
-          const targetU = (appState.users || []).find(u => u.id === a.targetUserId);
-          return canJuniorAdminManageTarget(targetU, user);
-        }
-        return false;
-      });
+      const cmdVisibleAssignments = reviewQueue;
       const cmdSig = cmdVisibleAssignments
         .map(a => `${a.id}:${a.submittedAt || 0}`)
         .sort()
@@ -3635,7 +3640,7 @@
           out.push({ category: "MISSION", action: `MISSION_${String(m.status).toUpperCase()}`, summary: `Mission "${m.title}" (${nameOf(m.targetUserId)}): ${p.status} → ${m.status}`, targetId: m.targetUserId, targetName: nameOf(m.targetUserId), before: p.status, after: m.status });
         }
       });
-      groupBy(prev.assignments.filter(m => !na.has(m.id)), m => `${m.title}|${m.createdAt}`).forEach(list => {
+      groupBy(prev.assignments.filter(m => !na.has(m.id) && !activityApprovedIds.has(m.id)), m => `${m.title}|${m.createdAt}`).forEach(list => {
         const m = list[0];
         out.push({ category: "MISSION", action: "MISSION_DELETED", summary: list.length > 1 ? `Deleted mission "${m.title}" (${list.length} copies)` : `Deleted mission "${m.title}" (${nameOf(m.targetUserId)})`, targetId: m.targetUserId, targetName: list.length > 1 ? `${list.length} operatives` : nameOf(m.targetUserId) });
       });
@@ -4927,6 +4932,12 @@
           .join("");
       }
 
+      if (isAdminUser(user) || isJuniorAdminUser(user)) {
+        html += getSubmissionsForReview(user)
+          .map(a => `<div class="glass-panel rounded-2xl p-5 border-l-4 border-l-emerald-400">${submissionCardHtml(a, user)}</div>`)
+          .join("");
+      }
+
       if (openVotes.length > 0) {
         html += openVotes.map(res => {
           const myVote = res.votes ? res.votes[user.id] : null;
@@ -4974,6 +4985,7 @@
                   <span class="px-2.5 py-0.5 rounded border ${urgClass} font-mono text-[10px] font-bold">${escapeHtml(a.urgency || "LOW")}</span>
                   <span class="px-2.5 py-0.5 rounded border ${statusClass} font-mono text-[10px] font-bold">${escapeHtml(a.status)}</span>
                   <span class="px-2.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 font-mono text-[10px] text-amber-300 font-bold">+${a.stars} ★ REWARD</span>
+                  ${a.assignedByName ? `<span class="font-mono text-[10px] text-slate-400">assigned by ${escapeHtml(a.assignedByName)}</span>` : ""}
                 </div>
                 ${
                   a.status !== "APPROVED" && a.deadlineAt
@@ -4998,6 +5010,7 @@
                     </div>`
                   : `<div class="rounded-xl bg-slate-950/80 border border-slate-800 p-3 font-mono text-xs text-slate-300">
                       <span class="text-slate-500">Submitted Report:</span> ${escapeHtml(a.submissionNote || "Completed.")}
+                      <div class="mt-1 text-amber-300">⏳ Waiting for ${escapeHtml(a.assignedByName || "an admin")} to review. Your +${a.stars} ★ arrive when it is approved.</div>
                     </div>`
               }
             </div>
@@ -5023,7 +5036,7 @@
       mission.submittedAt = Date.now();
       renderAll();
       await persistState(true, true);
-      showToast("Mission report transmitted to High Command!", "success");
+      showToast(mission.assignedByName ? `Report sent to ${mission.assignedByName} for approval.` : "Mission report transmitted to High Command!", "success");
     }
 
     async function castCouncilVote(resId, choice) {
@@ -5286,123 +5299,232 @@
         }
       }
 
-      const reviewList = document.getElementById("adminMissionReviewList");
-      if (!reviewList) return;
-
-      const visibleMissions = (appState.assignments || []).filter(a => {
-        if (fullAdmin) return true;
-        if (juniorAdmin) {
-          const targetU = (appState.users || []).find(u => u.id === a.targetUserId);
-          return canJuniorAdminManageTarget(targetU, actor);
-        }
-        return false;
-      });
-
-      if (visibleMissions.length === 0) {
-        reviewList.innerHTML = `<div class="font-mono text-xs text-slate-500 py-4 text-center">No active or submitted missions to review.</div>`;
-        return;
+      // 1) submissions that were routed to this person
+      const subsList = document.getElementById("cmdSubmissionsList");
+      const subs = getSubmissionsForReview(actor);
+      const subsCount = document.getElementById("cmdSubmissionsCount");
+      if (subsCount) subsCount.textContent = `${subs.length} WAITING`;
+      if (subsList) {
+        const subsHtml = subs.length
+          ? subs.map(a => submissionCardHtml(a, actor)).join("")
+          : `<div class="font-mono text-xs text-slate-400 py-3 text-center">Nothing waiting. When an agent submits a mission you assigned, it lands here and in your Assignments tab.</div>`;
+        if (subsList.dataset.html !== subsHtml) { subsList.dataset.html = subsHtml; subsList.innerHTML = subsHtml; }
       }
 
-      reviewList.innerHTML = visibleMissions.map(a => {
-        const targetU = (appState.users || []).find(u => u.id === a.targetUserId);
-        const statusColor =
-          a.status === "APPROVED"
-            ? "text-emerald-400"
-            : a.status === "SUBMITTED"
-            ? "text-amber-300"
-            : "text-cyan-300";
+      // 2) one card per mission (every assigned agent is listed inside it)
+      const reviewList = document.getElementById("adminMissionReviewList");
+      if (!reviewList) return;
+      const groups = getMissionGroups(actor);
+      const groupsHtml = groups.length
+        ? groups.map(g => missionGroupCardHtml(g, actor)).join("")
+        : `<div class="font-mono text-xs text-slate-500 py-4 text-center">No missions in progress.</div>`;
+      if (reviewList.dataset.html !== groupsHtml) { reviewList.dataset.html = groupsHtml; reviewList.innerHTML = groupsHtml; }
+    }
 
-        return `
-          <div class="rounded-xl bg-slate-950/85 border border-slate-800 p-4 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <span class="font-mono text-xs font-bold text-white">${escapeHtml(targetU ? targetU.username : "Unknown")}</span>
-                <span class="font-mono text-xs text-slate-400"> • ${escapeHtml(a.title)}</span>
-              </div>
-              <div class="flex items-center gap-2 font-mono text-xs">
-                <span class="text-amber-300 font-bold">+${a.stars} ★</span>
-                <span class="${statusColor} font-bold">[${escapeHtml(a.status)}]</span>
-              </div>
+    // =========================================================
+    // MISSIONS: one card per dispatch, submissions routed to whoever assigned them
+    // =========================================================
+    const activityApprovedIds = new Set();
+
+    function missionGroupKey(a) {
+      return a.missionId || `legacy|${a.title}|${a.createdAt}|${a.stars}`;
+    }
+
+    // The person a submission is sent to: whoever assigned it (falls back to all full admins if that person is unknown / no longer an admin).
+    function isDesignatedReviewer(user, rec) {
+      if (!user) return false;
+      if (rec.assignedById) {
+        const assigner = (appState.users || []).find(u => u.id === rec.assignedById);
+        if (assigner && (isAdminUser(assigner) || isJuniorAdminUser(assigner))) return rec.assignedById === user.id;
+      }
+      return isAdminUser(user);
+    }
+
+    // Who may approve / return / remove a record: any full admin, or the junior admin who assigned it.
+    function canResolveMission(user, rec) {
+      if (!user) return false;
+      if (isAdminUser(user)) return true;
+      if (isJuniorAdminUser(user)) {
+        if (rec.assignedById) return rec.assignedById === user.id;
+        const target = (appState.users || []).find(u => u.id === rec.targetUserId);
+        return canJuniorAdminManageTarget(target, user);
+      }
+      return false;
+    }
+
+    function getSubmissionsForReview(user) {
+      if (!user || !(isAdminUser(user) || isJuniorAdminUser(user))) return [];
+      return (appState.assignments || [])
+        .filter(a => a.status === "SUBMITTED" && isDesignatedReviewer(user, a))
+        .sort((x, y) => (Number(x.submittedAt) || 0) - (Number(y.submittedAt) || 0));
+    }
+
+    function getMissionGroups(user) {
+      const map = new Map();
+      (appState.assignments || []).forEach(a => {
+        if (!(isAdminUser(user) || canResolveMission(user, a))) return;
+        const key = missionGroupKey(a);
+        if (!map.has(key)) {
+          map.set(key, { key, title: a.title, description: a.description, stars: a.stars, urgency: a.urgency, deadlineAt: a.deadlineAt, createdAt: a.createdAt, assignedById: a.assignedById || "", assignedByName: a.assignedByName || "", records: [] });
+        }
+        map.get(key).records.push(a);
+      });
+      return Array.from(map.values()).sort((x, y) => (Number(y.createdAt) || 0) - (Number(x.createdAt) || 0));
+    }
+
+    function submissionCardHtml(a, viewer) {
+      const target = (appState.users || []).find(u => u.id === a.targetUserId);
+      const mine = a.assignedById && viewer && a.assignedById === viewer.id;
+      const rank = target ? getRankDetails(target.stars).rankNumber : "?";
+      return `
+        <div class="rounded-xl bg-slate-950/70 border border-emerald-400/35 p-4 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-mono text-[10px] font-bold uppercase">📥 SUBMISSION</span>
+              <span class="font-mono text-sm font-bold text-white">${escapeHtml(target ? target.username : "Unknown")}</span>
+              <span class="font-mono text-[10px] text-slate-400">R${escapeHtml(String(rank))}</span>
             </div>
-            <p class="text-xs text-slate-300">${escapeHtml(a.description)}</p>
-            ${
-              a.submissionNote
-                ? `<div class="rounded-lg bg-slate-900 border border-slate-800 px-3 py-2 font-mono text-xs text-emerald-200">Submission: ${escapeHtml(a.submissionNote)}</div>`
-                : ""
-            }
-            <div class="flex flex-wrap items-center justify-end gap-2">
-              ${
-                a.status !== "APPROVED"
-                  ? `<button type="button" onclick="approveAssignment('${a.id}')" class="px-3.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-display font-bold text-xs uppercase cursor-pointer">✓ Approve (+${a.stars} ★)</button>`
-                  : ""
-              }
-              ${
-                a.status === "SUBMITTED"
-                  ? `<button type="button" onclick="rejectAssignment('${a.id}')" class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 font-mono text-xs text-amber-300 cursor-pointer">Return Active</button>`
-                  : ""
-              }
-              <button type="button" onclick="deleteAssignment('${a.id}')" class="px-3 py-1.5 rounded-lg bg-red-500/15 hover:bg-red-500/25 border border-red-500/40 font-mono text-xs text-red-300 cursor-pointer">Delete</button>
-            </div>
+            <span class="font-mono text-xs text-amber-300 font-bold">+${escapeHtml(String(a.stars))} ★ reward</span>
           </div>
-        `;
+          <div class="text-sm text-slate-100"><span class="text-slate-400 font-mono text-xs">Mission:</span> <b>${escapeHtml(a.title)}</b>${mine ? "" : ` <span class="font-mono text-[10px] text-slate-400">· assigned by ${escapeHtml(a.assignedByName || "an admin")}</span>`}</div>
+          <div class="rounded-lg bg-slate-900/80 border border-slate-700 px-3 py-2 font-mono text-xs text-emerald-200 whitespace-pre-line">${escapeHtml(a.submissionNote || "Completed.")}</div>
+          <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
+            <button type="button" onclick="rejectAssignment('${escapeHtml(a.id)}')" class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 font-mono text-xs text-amber-300 cursor-pointer">↩ Return for rework</button>
+            <button type="button" onclick="approveAssignment('${escapeHtml(a.id)}')" class="px-4 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-display font-bold text-xs uppercase cursor-pointer">✓ Approve (+${escapeHtml(String(a.stars))} ★)</button>
+          </div>
+        </div>`;
+    }
+
+    function missionGroupCardHtml(g, viewer) {
+      const total = g.records.length;
+      const submitted = g.records.filter(r => r.status === "SUBMITTED").length;
+      const pct = total ? Math.round((submitted / total) * 100) : 0;
+      const urgClass = g.urgency === "CRITICAL" ? "bg-red-500/20 text-red-300 border-red-500/40" : g.urgency === "HIGH" ? "bg-amber-500/20 text-amber-300 border-amber-500/40" : "bg-emerald-500/15 text-emerald-300 border-emerald-500/40";
+      const mine = g.assignedById && viewer && g.assignedById === viewer.id;
+      const rows = g.records.map(r => {
+        const u = (appState.users || []).find(x => x.id === r.targetUserId);
+        const isSub = r.status === "SUBMITTED";
+        const can = canResolveMission(viewer, r);
+        return `
+          <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg ${isSub ? "bg-amber-500/10 border-amber-400/40" : "bg-slate-900/70 border-slate-700"} border px-3 py-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono text-sm font-bold text-white truncate">${escapeHtml(u ? u.username : "Unknown")}</span>
+              <span class="px-2 py-0.5 rounded-full border font-mono text-[10px] font-bold ${isSub ? "text-amber-300 border-amber-400/50" : "text-cyan-300 border-cyan-400/40"}">${isSub ? "SUBMITTED" : "IN PROGRESS"}</span>
+            </div>
+            ${can ? `<div class="flex items-center gap-1.5">
+              ${isSub ? `<button type="button" onclick="approveAssignment('${escapeHtml(r.id)}')" class="px-2.5 py-1 rounded-md bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-mono text-[11px] font-bold cursor-pointer">✓ Approve</button>
+              <button type="button" onclick="rejectAssignment('${escapeHtml(r.id)}')" class="px-2.5 py-1 rounded-md bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 font-mono text-[11px] text-amber-300 cursor-pointer">↩ Return</button>` : ""}
+              <button type="button" onclick="deleteAssignment('${escapeHtml(r.id)}')" title="Remove this agent from the mission" class="px-2 py-1 rounded-md bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 font-mono text-[11px] text-red-300 cursor-pointer">✕</button>
+            </div>` : ""}
+          </div>`;
       }).join("");
+      return `
+        <div class="rounded-xl bg-slate-950/80 border border-slate-700 p-4 space-y-3">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded border ${urgClass} font-mono text-[10px] font-bold">${escapeHtml(g.urgency || "LOW")}</span>
+                <span class="px-2.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 font-mono text-[10px] text-amber-300 font-bold">+${escapeHtml(String(g.stars))} ★ each</span>
+                <span class="font-mono text-[10px] text-slate-400">${mine ? "assigned by you" : `assigned by ${escapeHtml(g.assignedByName || "unknown")}`}</span>
+              </div>
+              <h4 class="font-display text-lg font-bold text-white mt-1">${escapeHtml(g.title)}</h4>
+              <p class="text-xs text-slate-300 mt-0.5 whitespace-pre-line">${escapeHtml(g.description || "")}</p>
+            </div>
+            ${g.deadlineAt ? `<span data-deadline-ts="${escapeHtml(String(g.deadlineAt))}" class="font-mono text-xs text-cyan-300">Calculating...</span>` : ""}
+          </div>
+          <div>
+            <div class="flex justify-between font-mono text-[11px] text-slate-300 mb-1"><span>${total} agent${total === 1 ? "" : "s"} assigned</span><span>${submitted}/${total} submitted</span></div>
+            <div class="h-2 rounded-full bg-slate-800 overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-cyan-400 to-emerald-300" style="width:${pct}%"></div></div>
+          </div>
+          <div class="space-y-1.5">${rows}</div>
+          <div class="flex justify-end">
+            <button type="button" data-gkey="${escapeHtml(g.key)}" onclick="deleteMissionGroup(this.dataset.gkey)" class="px-3 py-1.5 rounded-lg bg-red-500/15 hover:bg-red-500/25 border border-red-500/40 font-mono text-xs text-red-300 cursor-pointer">🗑 Cancel whole mission</button>
+          </div>
+        </div>`;
     }
 
     async function approveAssignment(assignId) {
       const actor = getCurrentUser();
       const mission = (appState.assignments || []).find(a => a.id === assignId);
-      if (!actor || !mission || mission.status === "APPROVED") return;
-
-      const targetU = (appState.users || []).find(u => u.id === mission.targetUserId);
-      const fullAdmin = isAdminUser(actor);
-      const juniorAdmin = isJuniorAdminUser(actor);
-
-      if (!fullAdmin && !(juniorAdmin && canJuniorAdminManageTarget(targetU, actor))) {
-        showToast("ACCESS DENIED: Cannot approve missions for this operative.", "error");
+      if (!actor || !mission) return;
+      if (!canResolveMission(actor, mission)) {
+        showToast("ACCESS DENIED: Only the person who assigned this mission (or a full Admin) can approve it.", "error");
         return;
       }
-
-      mission.status = "APPROVED";
+      const targetU = (appState.users || []).find(u => u.id === mission.targetUserId);
+      const fullAdmin = isAdminUser(actor);
+      const reward = Number(mission.stars) || 1;
+      let awarded = 0;
       if (targetU && targetU.id !== "admin_graham") {
         const actorRank = getRankDetails(actor.stars).rankNumber;
         const maxCap = fullAdmin ? getMaxStars() : Math.max(1, (actorRank - 1) * 5);
-        targetU.stars = Math.min(maxCap, (Number(targetU.stars) || 1) + (Number(mission.stars) || 1));
+        const current = Number(targetU.stars) || 1;
+        const next = fullAdmin ? Math.min(maxCap, current + reward) : Math.max(current, Math.min(maxCap, current + reward));
+        awarded = next - current;
+        targetU.stars = next;
       }
-
+      // the approved submission is cleared completely
+      activityApprovedIds.add(mission.id);
+      appState.assignments = (appState.assignments || []).filter(a => a.id !== mission.id);
       launchConfetti();
       renderAll();
       await persistState(true, true);
-      showToast(`Mission approved! Awarded +${mission.stars} ★.`, "success");
+      logActivity("MISSION", "MISSION_APPROVED", `Approved ${targetU ? targetU.username : "an agent"}'s submission for "${mission.title}" (+${awarded}★ awarded)`, { targetId: targetU ? targetU.id : "", targetName: targetU ? targetU.username : "", after: `+${awarded}★` });
+      showToast(
+        awarded === reward
+          ? `Approved! ${targetU ? targetU.username : "The agent"} received +${reward} ★ and the assignment was cleared.`
+          : targetU && targetU.id === "admin_graham"
+          ? "Approved and cleared. GrahamWong's rank is locked, so no stars were added."
+          : `Approved and cleared. ${targetU ? targetU.username : "The agent"} received +${awarded} ★ (limited by your rank).`,
+        "success"
+      );
     }
 
     async function rejectAssignment(assignId) {
       const actor = getCurrentUser();
       const mission = (appState.assignments || []).find(a => a.id === assignId);
       if (!actor || !mission) return;
-      const targetU = (appState.users || []).find(u => u.id === mission.targetUserId);
-      if (!isAdminUser(actor) && !(isJuniorAdminUser(actor) && canJuniorAdminManageTarget(targetU, actor))) {
+      if (!canResolveMission(actor, mission)) {
         showToast("ACCESS DENIED.", "error");
         return;
       }
       mission.status = "ACTIVE";
+      mission.returnedAt = Date.now();
       renderAll();
       await persistState(true, true);
-      showToast("Mission returned to active status.", "info");
+      showToast("Submission returned to the agent for rework.", "info");
     }
 
     async function deleteAssignment(assignId) {
       const actor = getCurrentUser();
       const mission = (appState.assignments || []).find(a => a.id === assignId);
       if (!actor || !mission) return;
-      const targetU = (appState.users || []).find(u => u.id === mission.targetUserId);
-      if (!isAdminUser(actor) && !(isJuniorAdminUser(actor) && canJuniorAdminManageTarget(targetU, actor))) {
+      if (!canResolveMission(actor, mission)) {
         showToast("ACCESS DENIED.", "error");
         return;
       }
       appState.assignments = (appState.assignments || []).filter(a => a.id !== assignId);
       renderAll();
       await persistState(true, true);
-      showToast("Mission deleted.", "info");
+      showToast("Agent removed from the mission.", "info");
+    }
+
+    async function deleteMissionGroup(groupKey) {
+      const actor = getCurrentUser();
+      if (!actor) return;
+      const members = (appState.assignments || []).filter(a => missionGroupKey(a) === groupKey);
+      if (members.length === 0) return;
+      const allowed = members.filter(a => canResolveMission(actor, a));
+      if (allowed.length === 0) {
+        showToast("ACCESS DENIED.", "error");
+        return;
+      }
+      if (typeof window.confirm === "function" && !window.confirm(`Cancel "${members[0].title}" for all ${allowed.length} assigned agent(s)? This cannot be undone.`)) return;
+      const ids = new Set(allowed.map(a => a.id));
+      appState.assignments = (appState.assignments || []).filter(a => !ids.has(a.id));
+      renderAll();
+      await persistState(true, true);
+      showToast("Mission cancelled.", "info");
     }
 
     function startMissionCountdownTicker() {
@@ -6505,9 +6627,14 @@
           }
 
           const now = Date.now();
+          const dispatcher = getCurrentUser();
+          const missionId = "mission_" + now + "_" + Math.random().toString(36).slice(2, 8);
           recipients.forEach((recipient, idx) => {
             appState.assignments.unshift({
               id: "assign_" + now + "_" + idx + "_" + Math.random().toString(36).slice(2, 8),
+              missionId,
+              assignedById: dispatcher ? dispatcher.id : "",
+              assignedByName: dispatcher ? dispatcher.username : "",
               targetUserId: recipient.id,
               title,
               description,
@@ -6526,7 +6653,7 @@
           document.getElementById("missionDurationMinutes").value = "60";
           renderAll();
           await persistState(true);
-          showToast(`Mission dispatched to ${recipients.length} selected operative(s).`, "success");
+          showToast(recipients.length === 1 ? "Mission dispatched to 1 operative." : `One mission dispatched to ${recipients.length} operatives.`, "success");
         });
       }
 
