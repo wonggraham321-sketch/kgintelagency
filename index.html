@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RZIA // Ryan Zhang Intelligence Agency — Classified Portal</title>
+  <title>KGIA // Kurtis Gravin Intelligence Agency — Classified Portal</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,24 +19,24 @@
             display: ['Rajdhani', 'sans-serif'],
           },
           colors: {
-            obsidian: '#17495f',
-            panel: '#1f5a73',
-            panelLight: '#28708a',
-            cyberCyan: '#4cc6ec',
-            cyberEmerald: '#2fc784',
+            obsidian: '#171027',
+            panel: '#281a3f',
+            panelLight: '#382354',
+            cyberCyan: '#b69cff',
+            cyberEmerald: '#d6b56d',
             slate: {
-              50:'#f6fbfc',100:'#ecf7f9',200:'#d9eef2',300:'#bde0e7',400:'#9dc9d4',500:'#82b4c1',
-              600:'#659cab',700:'#4d8497',800:'#3d7185',900:'#2f6277',950:'#255266'
+              50:'#faf8ff',100:'#f0eafd',200:'#dfd2f4',300:'#c7b4e8',400:'#ad94d8',500:'#9275c3',
+              600:'#7659a8',700:'#5d4388',800:'#453264',900:'#302247',950:'#211632'
             },
             cyan: {
-              50:'#effcff',100:'#d7f6fd',200:'#b0ecfb',300:'#7fdcf5',400:'#4cc6ec',500:'#2aaedc',
-              600:'#1b8dbb',700:'#176f96',800:'#17587a',900:'#174963',950:'#0b2d40'
+              50:'#f7f2ff',100:'#eee5ff',200:'#ddceff',300:'#c8adff',400:'#b69cff',500:'#9b78f0',
+              600:'#805bd5',700:'#6945b6',800:'#51358f',900:'#3b2869',950:'#24183f'
             },
             emerald: {
-              50:'#f0fff7',100:'#d8fbe8',200:'#b2f5d1',300:'#86ebb8',400:'#55dc9c',500:'#2fc784',
-              600:'#20a46c',700:'#1d8259',800:'#1c6849',900:'#1a553d',950:'#093324'
+              50:'#fffaf0',100:'#fff0cf',200:'#f8dda0',300:'#edc875',400:'#dfb45f',500:'#c99a3d',
+              600:'#a87b2e',700:'#805c25',800:'#63471f',900:'#48351b',950:'#2d2112'
             },
-            cyberGold: '#f59e0b',
+            cyberGold: '#e2bd70',
             cyberRed: '#ef4444',
           }
         }
@@ -45,12 +45,12 @@
   </script>
   <style>
     body {
-      background-color: #17495f;
-      color: #eaf7f8;
+      background-color: #171027;
+      color: #f5efff;
       background-image:
-        radial-gradient(circle at 50% 0%, rgba(76, 198, 236, 0.1) 0%, transparent 58%),
-        linear-gradient(rgba(120, 225, 215, 0.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(160, 235, 230, 0.05) 1px, transparent 1px);
+        radial-gradient(circle at 50% 0%, rgba(182, 156, 255, 0.1) 0%, transparent 58%),
+        linear-gradient(rgba(182, 156, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(214, 181, 109, 0.05) 1px, transparent 1px);
       background-size: 100% 100%, 32px 32px, 32px 32px;
       min-height: 100vh;
       position: relative;
@@ -65,7 +65,7 @@
         to bottom,
         transparent 0px,
         transparent 3px,
-        rgba(76, 198, 236, 0.015) 4px
+        rgba(182, 156, 255, 0.015) 4px
       );
       pointer-events: none;
       z-index: 45;
@@ -74,9 +74,9 @@
     /* Glass Panel with Subtle Tactical HUD Corner Brackets */
     .glass-panel {
       position: relative;
-      background: linear-gradient(180deg, rgba(50, 120, 146, 0.84) 0%, rgba(35, 98, 124, 0.9) 100%);
+      background: linear-gradient(180deg, rgba(56, 35, 84, 0.88) 0%, rgba(40, 26, 63, 0.94) 100%);
       /* backdrop-filter removed: it forced every panel to be re-blurred each frame (heavy lag); opaque-ish gradient gives the same glass look */
-      border: 1px solid rgba(127, 220, 245, 0.18);
+      border: 1px solid rgba(182, 156, 255, 0.18);
       box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.75), inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
       transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
@@ -87,36 +87,36 @@
       width: 10px;
       height: 10px;
       pointer-events: none;
-      border-color: rgba(76, 198, 236, 0.45);
+      border-color: rgba(182, 156, 255, 0.45);
       transition: border-color 0.25s ease;
     }
     .glass-panel::before {
       top: -1px;
       left: -1px;
-      border-top: 2px solid rgba(76, 198, 236, 0.5);
-      border-left: 2px solid rgba(76, 198, 236, 0.5);
+      border-top: 2px solid rgba(182, 156, 255, 0.5);
+      border-left: 2px solid rgba(182, 156, 255, 0.5);
       border-top-left-radius: inherit;
     }
     .glass-panel::after {
       bottom: -1px;
       right: -1px;
-      border-bottom: 2px solid rgba(76, 198, 236, 0.5);
-      border-right: 2px solid rgba(76, 198, 236, 0.5);
+      border-bottom: 2px solid rgba(182, 156, 255, 0.5);
+      border-right: 2px solid rgba(182, 156, 255, 0.5);
       border-bottom-right-radius: inherit;
     }
     .glass-panel:hover::before,
     .glass-panel:hover::after {
-      border-color: rgba(76, 198, 236, 0.85);
+      border-color: rgba(182, 156, 255, 0.85);
     }
 
     .hud-card-hover:hover {
-      border-color: rgba(76, 198, 236, 0.5);
-      box-shadow: 0 0 25px rgba(76, 198, 236, 0.15), 0 10px 30px -10px rgba(0, 0, 0, 0.8);
+      border-color: rgba(182, 156, 255, 0.5);
+      box-shadow: 0 0 25px rgba(182, 156, 255, 0.15), 0 10px 30px -10px rgba(0, 0, 0, 0.8);
     }
 
     .glow-border:focus-within {
-      border-color: rgba(76, 198, 236, 0.65);
-      box-shadow: 0 0 15px rgba(76, 198, 236, 0.2);
+      border-color: rgba(182, 156, 255, 0.65);
+      box-shadow: 0 0 15px rgba(182, 156, 255, 0.2);
     }
 
     @keyframes pulseSlow {
@@ -193,23 +193,23 @@
     }
 
     ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #17495f; }
+    ::-webkit-scrollbar-track { background: #171027; }
     ::-webkit-scrollbar-thumb { background: #3a7589; border-radius: 3px; }
-    ::-webkit-scrollbar-thumb:hover { background: #4cc6ec; }
+    ::-webkit-scrollbar-thumb:hover { background: #b69cff; }
 
     /* ===================== LIGHT BLUE / GREEN / WHITE THEME ===================== */
     body {
       background-image:
         radial-gradient(circle at 50% 0%, rgba(150, 235, 250, 0.34) 0%, transparent 62%),
-        linear-gradient(rgba(160, 235, 230, 0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(160, 235, 230, 0.05) 1px, transparent 1px);
+        linear-gradient(rgba(214, 181, 109, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(214, 181, 109, 0.05) 1px, transparent 1px);
     }
     .glass-panel { border-color: rgba(190, 240, 252, 0.32); box-shadow: 0 10px 30px -12px rgba(0, 20, 30, 0.6), inset 0 1px 0 0 rgba(255,255,255,.12); }
     .glass-panel::before, .glass-panel::after { border-color: rgba(176, 236, 251, 0.55); }
     .glass-panel:hover::before, .glass-panel:hover::after { border-color: rgba(134, 235, 184, 0.95); }
     .hud-card-hover { transition: transform .35s cubic-bezier(.2,.8,.2,1), border-color .25s ease, box-shadow .35s ease; }
     .hud-card-hover:hover { border-color: rgba(134, 235, 184, 0.55);
-      box-shadow: 0 0 28px rgba(76, 198, 236, 0.18), 0 0 60px rgba(134, 235, 184, 0.08), 0 14px 34px -10px rgba(0,0,0,.8); }
+      box-shadow: 0 0 28px rgba(182, 156, 255, 0.18), 0 0 60px rgba(134, 235, 184, 0.08), 0 14px 34px -10px rgba(0,0,0,.8); }
     ::selection { background: rgba(134, 235, 184, .35); color: #fff; }
 
     /* Animated aurora behind the glass */
@@ -255,14 +255,14 @@
     #toastContainer > div { animation: toastIn .5s cubic-bezier(.2,1.1,.3,1) backwards; }
 
     .tab-btn { position: relative; transition: transform .25s ease, background-color .25s ease, color .25s ease, box-shadow .3s ease, border-color .25s ease; }
-    .tab-btn:hover { text-shadow: 0 0 12px rgba(127, 220, 245, .55); }
-    .tab-btn[class*="bg-cyan-500/20"] { box-shadow: 0 0 20px rgba(76, 198, 236, .28), inset 0 0 12px rgba(134, 235, 184, .08); }
+    .tab-btn:hover { text-shadow: 0 0 12px rgba(182, 156, 255, .55); }
+    .tab-btn[class*="bg-cyan-500/20"] { box-shadow: 0 0 20px rgba(182, 156, 255, .28), inset 0 0 12px rgba(134, 235, 184, .08); }
 
     /* Shine sweep on main call-to-action buttons */
     button.cta-shine { position: relative; overflow: hidden; transition: transform .25s ease, box-shadow .3s ease, background .3s ease; }
     button.cta-shine::after { content: ""; position: absolute; top: 0; left: -70%; width: 45%; height: 100%;
       background: linear-gradient(100deg, transparent, rgba(255,255,255,.65), transparent); transform: skewX(-20deg); pointer-events: none; }
-    button.cta-shine:hover { box-shadow: 0 10px 28px rgba(76, 198, 236, .35), 0 0 22px rgba(134, 235, 184, .3); }
+    button.cta-shine:hover { box-shadow: 0 10px 28px rgba(182, 156, 255, .35), 0 0 22px rgba(134, 235, 184, .3); }
     button.cta-shine:hover::after { animation: ctaShine .8s ease; }
     @keyframes ctaShine { to { left: 130%; } }
 
@@ -304,7 +304,7 @@
 
     /* ===================== ROUND 2: lighter glass, gold names, login cinema ===================== */
     .role-title { font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: .08em;
-      text-transform: uppercase; color: #d9f6ff; text-shadow: 0 0 14px rgba(127, 220, 245, .35); }
+      text-transform: uppercase; color: #d9f6ff; text-shadow: 0 0 14px rgba(182, 156, 255, .35); }
     .seat-card { transition: border-color .3s ease, box-shadow .3s ease; }
     .seat-card:hover { border-color: rgba(190, 240, 252, .55); box-shadow: 0 0 22px rgba(76,198,236,.18); }
     .gold-plaque.gold-name { display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px; border-radius: 9px;
@@ -314,7 +314,7 @@
 
     /* Login: access-granted sequence */
     #loginScreen > div { transition: box-shadow .4s ease, border-color .4s ease; }
-    #loginScreen > div.auth-ok { border-color: rgba(134, 235, 184, .95); box-shadow: 0 0 44px rgba(134, 235, 184, .5), 0 0 110px rgba(76, 198, 236, .35); }
+    #loginScreen > div.auth-ok { border-color: rgba(134, 235, 184, .95); box-shadow: 0 0 44px rgba(134, 235, 184, .5), 0 0 110px rgba(182, 156, 255, .35); }
     #loginScreen > div.auth-ok input { border-color: rgba(134, 235, 184, .85); color: #b2f5d1; transition: all .4s ease; }
     .auth-beam { position: absolute; left: 0; right: 0; top: -35%; height: 35%; z-index: 20; pointer-events: none;
       background: linear-gradient(180deg, transparent 0%, rgba(176, 236, 251, .5) 70%, rgba(255,255,255,.95) 98%, transparent 100%);
@@ -322,7 +322,7 @@
     @keyframes authBeam { from { top: -35%; } to { top: 105%; } }
     .auth-stamp { position: absolute; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center; text-align: center;
       font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 28px; letter-spacing: .28em; color: #fff;
-      text-shadow: 0 0 18px rgba(134, 235, 184, .95), 0 0 44px rgba(76, 198, 236, .8);
+      text-shadow: 0 0 18px rgba(134, 235, 184, .95), 0 0 44px rgba(182, 156, 255, .8);
       background: rgba(38, 98, 124, .62); backdrop-filter: blur(4px); opacity: 0;
       animation: stampIn .5s .4s cubic-bezier(.2,1.4,.3,1) forwards; }
     @keyframes stampIn { from { opacity: 0; transform: scale(1.7); letter-spacing: .7em; } to { opacity: 1; transform: none; letter-spacing: .28em; } }
@@ -338,7 +338,7 @@
                            50% { box-shadow: 0 10px 30px -12px rgba(0,20,30,.6), 0 0 48px rgba(76,198,236,.38), 0 0 90px rgba(134,235,184,.18); } }
     #loginLoadingScreen .w-24.h-24::before, #loginLoadingScreen .w-24.h-24::after { content: ""; position: absolute; inset: 0; border-radius: 9999px;
       border: 2px solid rgba(134, 235, 184, .7); animation: pingRing 2.2s ease-out infinite; }
-    #loginLoadingScreen .w-24.h-24::after { animation-delay: 1.1s; border-color: rgba(127, 220, 245, .7); }
+    #loginLoadingScreen .w-24.h-24::after { animation-delay: 1.1s; border-color: rgba(182, 156, 255, .7); }
     @keyframes pingRing { from { transform: scale(.7); opacity: 1; } to { transform: scale(2.4); opacity: 0; } }
     #loadingProgressBar { position: relative; box-shadow: 0 0 16px rgba(134, 235, 184, .75); }
     #loadingProgressBar::after { content: ""; position: absolute; right: -2px; top: -3px; bottom: -3px; width: 12px; border-radius: 9999px;
@@ -408,11 +408,11 @@
     nav.tab-rail .tab-btn[class*="bg-cyan-500/20"], nav.tab-rail .tab-btn[class*="bg-red-500/25"] { background-color: transparent; border-color: rgba(176, 236, 251, .5); }
     .tab-label { display: inline-flex; align-items: center; gap: 9px; }
     .tab-num { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 22px; padding: 0 7px; border-radius: 8px;
-      font-weight: 700; font-size: 10.5px; letter-spacing: .06em; color: #a9e3f0; background: rgba(76, 198, 236, .13); border: 1px solid rgba(127, 220, 245, .28);
+      font-weight: 700; font-size: 10.5px; letter-spacing: .06em; color: #a9e3f0; background: rgba(182, 156, 255, .13); border: 1px solid rgba(182, 156, 255, .28);
       transition: background .3s ease, color .3s ease, box-shadow .3s ease, border-color .3s ease; }
     nav.tab-rail .tab-btn:hover .tab-num { background: rgba(134, 235, 184, .22); color: #d8fbe8; border-color: rgba(134, 235, 184, .55); }
     .tab-btn[class*="bg-cyan-500/20"] .tab-num { background: linear-gradient(135deg, #7fdcf5, #86ebb8); color: #06303d; border-color: transparent; box-shadow: 0 0 14px rgba(134, 235, 184, .6); }
-    .tab-btn[class*="bg-cyan-500/20"] .tab-name { color: #fff; text-shadow: 0 0 12px rgba(127, 220, 245, .65); }
+    .tab-btn[class*="bg-cyan-500/20"] .tab-name { color: #fff; text-shadow: 0 0 12px rgba(182, 156, 255, .65); }
     .tab-num-red { background: rgba(248, 113, 113, .18); border-color: rgba(252, 165, 165, .5); color: #fecaca; }
     .tab-btn[class*="bg-red-500/25"] .tab-num { background: linear-gradient(135deg, #fca5a5, #fdba74); color: #450a0a; border-color: transparent; box-shadow: 0 0 14px rgba(248, 113, 113, .6); }
     nav .tab-pill { overflow: hidden; }
@@ -427,7 +427,7 @@
     .act-stat-label { margin-top: 6px; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: .12em; color: #8cb8c3; }
     .act-live { width: 9px; height: 9px; border-radius: 9999px; background: #55dc9c; box-shadow: 0 0 10px #55dc9c; animation: actLive 1.8s ease-in-out infinite; }
     @keyframes actLive { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
-    .hist-on { fill: #4cc6ec; } .hist-off { fill: rgba(140, 184, 195, .25); }
+    .hist-on { fill: #b69cff; } .hist-off { fill: rgba(140, 184, 195, .25); }
     .act-chip-btn { padding: 6px 11px; border-radius: 9999px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #b0d3da; cursor: pointer;
       background: rgba(32, 86, 108, .5); border: 1px solid rgba(190, 240, 252, .16); }
     .act-chip-btn b { margin-left: 4px; color: #fff; }
@@ -604,7 +604,7 @@
       border-radius: 6px 30px 6px 30px; border: 1px solid rgba(225, 250, 255, .55);
       background:
         repeating-linear-gradient(120deg, rgba(255,255,255,.055) 0 2px, transparent 2px 16px),
-        radial-gradient(120% 150% at 0% 0%, rgba(127, 220, 245, .38), transparent 58%),
+        radial-gradient(120% 150% at 0% 0%, rgba(182, 156, 255, .38), transparent 58%),
         radial-gradient(110% 150% at 100% 100%, rgba(134, 235, 184, .3), transparent 58%),
         linear-gradient(135deg, rgba(52, 124, 150, .92), rgba(32, 94, 120, .95));
       box-shadow: 0 14px 36px -16px rgba(0, 30, 45, .7), inset 0 1px 0 rgba(255,255,255,.25); }
@@ -679,6 +679,37 @@
     /* sticky header stays readable while content scrolls underneath */
     #portalShell > header.sticky { background: linear-gradient(180deg, rgba(52, 122, 148, .985), rgba(38, 102, 128, .985)); }
   </style>
+
+<style id="kgia-neon-theme">
+  :root { color-scheme: dark; --kgia-ink:#f5ffe8; --kgia-muted:#c4d99a; --kgia-green:#b7ff00; --kgia-yellow:#ffe600; --kgia-deep:#14220c; --kgia-panel:#1c2b10; --kgia-line:#668c20; }
+  html,body { background:#111d0b !important; color:#f3ffd9 !important; background-image:radial-gradient(ellipse at 10% 0%,rgba(183,255,0,.20),transparent 42%),radial-gradient(ellipse at 92% 12%,rgba(255,230,0,.16),transparent 42%),linear-gradient(145deg,#111d0b,#1a2b0e 58%,#11190a) !important; }
+  body::after { opacity:.14 !important; }
+  .glass-panel,.hud-card-hover,.modal-content { background:linear-gradient(145deg,rgba(36,55,17,.97),rgba(20,33,10,.98)) !important; color:#f3ffd9 !important; border-color:rgba(183,255,0,.46) !important; box-shadow:0 8px 28px rgba(0,0,0,.34),0 0 14px rgba(183,255,0,.08) !important; }
+  .glass-panel::before,.glass-panel::after { border-color:rgba(255,230,0,.5) !important; }
+  [class*="bg-slate-950"],[class*="bg-slate-900"],[class*="bg-slate-800"],[class*="bg-slate-700"],[class*="bg-gray-950"],[class*="bg-gray-900"],[class*="bg-gray-800"] { background-color:#17250d !important; color:#f3ffd9 !important; }
+  [class*="text-white"],[class*="text-slate-100"],[class*="text-slate-200"],[class*="text-slate-300"],[class*="text-gray-100"],[class*="text-gray-200"] { color:#f3ffd9 !important; }
+  [class*="text-slate-400"],[class*="text-slate-500"],[class*="text-gray-400"],[class*="text-gray-500"] { color:#c4d99a !important; }
+  [class*="border-slate-"],[class*="border-gray-"] { border-color:#496522 !important; }
+  [class*="text-cyan-"],[class*="text-sky-"],[class*="text-blue-"] { color:#caff37 !important; }
+  [class*="bg-cyan-"],[class*="bg-sky-"],[class*="bg-blue-"] { background-color:rgba(183,255,0,.15) !important; color:#eaffad !important; }
+  [class*="border-cyan-"],[class*="border-sky-"],[class*="border-blue-"] { border-color:rgba(183,255,0,.5) !important; }
+  .title-gradient { background:linear-gradient(90deg,#caff37,#fff000,#b7ff00) !important; -webkit-background-clip:text !important; background-clip:text !important; }
+  button:not(.text-red-400):not(.bg-red-600):not(.bg-red-700) { border-color:rgba(183,255,0,.48); }
+  #landingScreen { background:radial-gradient(ellipse at 50% 5%,rgba(183,255,0,.18),transparent 48%),linear-gradient(155deg,#111d0b,#253b12 52%,#11190a) !important; }
+  #landingScreen .cta-shine { background:linear-gradient(100deg,#b7ff00,#fff000,#b7ff00) !important; color:#17220a !important; box-shadow:0 0 24px rgba(183,255,0,.32),0 6px 18px rgba(0,0,0,.3) !important; }
+  #landingScreen .text-cyan-400,#landingScreen .text-cyan-300 { color:#d7ff62 !important; }
+  #landingScreen .border-cyan-500\\/30 { border-color:rgba(183,255,0,.45) !important; }
+  #landingScreen .bg-slate-950\\/80 { background:rgba(15,25,8,.88) !important; }
+  #landingScreen h2 { color:#e6ff9b !important; text-shadow:0 0 20px rgba(183,255,0,.22) !important; }
+  #landingScreen footer,#landingScreen header { background:rgba(16,27,8,.88) !important; border-color:rgba(183,255,0,.3) !important; }
+  input,textarea,select { background-color:#101b09 !important; color:#f3ffd9 !important; border-color:#668c20 !important; }
+  ::placeholder { color:#a8c47a !important; opacity:1; }
+  .tab-btn { color:#c4d99a !important; }
+  .tab-btn:hover,.tab-btn.active { color:#efffae !important; background-color:rgba(183,255,0,.15) !important; }
+  .tab-pill,#tabPill { background:rgba(183,255,0,.18) !important; border:1px solid rgba(183,255,0,.45) !important; }
+  .bg-emerald-500\\/15,.bg-emerald-500\\/20 { background:rgba(183,255,0,.16) !important; }
+</style>
+
 </head>
 <body class="antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
   <div id="auroraBg" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -701,12 +732,12 @@
           </svg>
         </div>
         <div>
-          <h1 class="font-display font-bold text-xl tracking-wider text-white">RZIA</h1>
-          <p class="font-mono text-[10px] text-slate-400">RYAN ZHANG INTELLIGENCE AGENCY</p>
+          <h1 class="font-display font-bold text-xl tracking-wider text-white">KGIA</h1>
+          <p class="font-mono text-[10px] text-slate-400">KURTIS GRAVIN INTELLIGENCE AGENCY</p>
         </div>
       </div>
       <div>
-        <button type="button" onclick="window.showLoginScreen()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 via-cyan-300 to-emerald-300 hover:from-cyan-400 hover:via-white hover:to-emerald-200 cta-shine text-slate-950 font-display font-bold text-sm tracking-wider uppercase transition shadow-lg shadow-cyan-500/25 cursor-pointer">
+        <button type="button" onclick="showLoginScreen()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 via-cyan-300 to-emerald-300 hover:from-cyan-400 hover:via-white hover:to-emerald-200 cta-shine text-slate-950 font-display font-bold text-sm tracking-wider uppercase transition shadow-lg shadow-cyan-500/25 cursor-pointer">
           AGENT LOGIN ➔
         </button>
       </div>
@@ -719,17 +750,17 @@
           CLASSIFIED GOVERNMENT INTELLIGENCE NETWORK
         </div>
         <h2 class="font-display text-4xl sm:text-6xl font-bold tracking-wider title-gradient drop-shadow-[0_0_24px_rgba(127,220,245,0.25)]">
-          Ryan Zhang Intelligence Agency
+          DO NOT DEFY US
         </h2>
         <p class="font-mono text-sm text-slate-400 max-w-2xl mx-auto">
-          Defending global security, maintaining rigorous operational integrity, and enforcing absolute tactical supremacy through disciplined command hierarchies.
+          KGIA COMMAND IS FINAL. Respect the chain of command, follow authorised directives, and uphold the agency code. Disobedience will not be tolerated.
         </p>
       </div>
 
       <div class="glass-panel hud-card-hover rounded-2xl p-8 space-y-6 border-l-4 border-l-cyan-400">
         <h3 class="font-display text-2xl font-bold text-white">Agency History &amp; Mission Directives</h3>
         <p class="text-slate-300 leading-relaxed text-sm sm:text-base">
-          Established under the foundational directives of Director Ryan Zhang and Supreme Command, the Ryan Zhang Intelligence Agency (RZIA) operates as an elite global security and intelligence apparatus. Born out of the necessity for uncompromised tactical coordination, RZIA combines rigorous intelligence divisions, high council legislative oversight, and a strict 30-tier command hierarchy to preserve global order and neutralise high-level threats.
+          Established under the foundational directives of Director Kurtis Gravin and Supreme Command, the Kurtis Gravin Intelligence Agency (KGIA) operates as an elite global security and intelligence apparatus. Born out of the necessity for uncompromised tactical coordination, KGIA combines rigorous intelligence divisions, high council legislative oversight, and a strict 40-tier command hierarchy to preserve global order and neutralise high-level threats.
         </p>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4">
           <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-800 hover:border-cyan-500/40 transition">
@@ -739,8 +770,8 @@
           </div>
           <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-800 hover:border-amber-500/40 transition">
             <span class="text-2xl">⭐</span>
-            <h4 class="font-display font-bold text-white text-lg mt-2">30-Tier Ranks</h4>
-            <p class="text-xs text-slate-400 mt-1 font-mono">5 stars per rank progression system from Private to Supreme Director.</p>
+            <h4 class="font-display font-bold text-white text-lg mt-2">40-Tier Ranks</h4>
+            <p class="text-xs text-slate-400 mt-1 font-mono">Forty defined ranks spanning field operations, executive leadership, and supreme command.</p>
           </div>
           <div class="bg-slate-950/80 p-5 rounded-xl border border-slate-800 hover:border-emerald-500/40 transition">
             <span class="text-2xl">🏛️</span>
@@ -752,7 +783,7 @@
     </main>
 
     <footer class="glass-panel border-t border-slate-800/90 py-6 text-center font-mono text-xs text-slate-500">
-      © RZIA // Ryan Zhang Intelligence Agency. All classified rights reserved.
+      © KGIA // Kurtis Gravin Intelligence Agency. All classified rights reserved.
     </footer>
   </div>
 
@@ -764,7 +795,7 @@
       <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-400 via-emerald-300 to-white"></div>
 
       <div class="text-center mb-7">
-        <button type="button" onclick="window.showLandingScreen()" class="text-xs font-mono text-cyan-400 hover:underline mb-3 inline-block cursor-pointer">
+        <button type="button" onclick="showLandingScreen()" class="text-xs font-mono text-cyan-400 hover:underline mb-3 inline-block cursor-pointer">
           ← Return to Public Welcome Page
         </button>
         <div id="brandSealContainerLogin" class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-slate-900 border border-cyan-500/40 flex items-center justify-center shadow-lg shadow-cyan-500/10 overflow-hidden">
@@ -774,17 +805,17 @@
           </svg>
         </div>
         <h1 class="font-display text-3xl font-bold tracking-wider text-white uppercase">
-          Ryan Zhang Intelligence Agency
+          Kurtis Gravin Intelligence Agency
         </h1>
         <p class="font-mono text-xs text-slate-400 mt-1 tracking-widest">
-          RZIA OPERATIVE AUTHENTICATION TERMINAL
+          KGIA OPERATIVE AUTHENTICATION TERMINAL
         </p>
       </div>
 
       <div id="siteClosedNotice" class="hidden mb-5 rounded-xl bg-red-950/70 border border-red-400/50 px-5 py-5 text-center">
         <div class="font-display text-xl font-bold uppercase tracking-widest text-red-200">Website Temporarily Closed</div>
         <p id="siteClosedNoticeMessage" class="font-mono text-sm text-slate-200 mt-3 whitespace-pre-wrap"></p>
-        <button type="button" id="siteClosedReturnBtn" onclick="window.returnFromClosedNotice()" class="hidden mt-5 px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-500 text-slate-100 font-mono text-xs uppercase tracking-wider cursor-pointer">Return to Sign In</button>
+        <button type="button" id="siteClosedReturnBtn" onclick="returnFromClosedNotice()" class="hidden mt-5 px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-500 text-slate-100 font-mono text-xs uppercase tracking-wider cursor-pointer">Return to Sign In</button>
       </div>
 
       <!-- 4-ATTEMPT 1-MINUTE LOCKOUT BANNER -->
@@ -813,7 +844,7 @@
           </label>
           <div class="glow-border rounded-lg border border-slate-700/80 bg-slate-950/80 transition-all relative flex items-center">
             <input type="password" id="loginPassword" required value="" placeholder="Enter security passcode..." class="w-full bg-transparent px-4 py-3 text-sm font-mono text-white placeholder-slate-600 focus:outline-none pr-14" />
-            <button type="button" id="togglePassBtn" onclick="window.toggleLoginPassVisibility()" class="absolute right-3 text-xs font-mono text-slate-500 hover:text-cyan-400 transition cursor-pointer">
+            <button type="button" id="togglePassBtn" onclick="toggleLoginPassVisibility()" class="absolute right-3 text-xs font-mono text-slate-500 hover:text-cyan-400 transition cursor-pointer">
               SHOW
             </button>
           </div>
@@ -856,7 +887,7 @@
         </div>
 
         <span class="px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 font-mono text-[10px] uppercase tracking-widest text-cyan-300">
-          RZIA SECURITY HANDSHAKE IN PROGRESS
+          KGIA SECURITY HANDSHAKE IN PROGRESS
         </span>
         <h2 class="font-display text-3xl font-bold tracking-wider text-white uppercase mt-2">
           Decrypting Clearance
@@ -892,7 +923,7 @@
           <span class="step-badge text-slate-600">WAIT</span>
         </div>
         <div id="loadStep-4" class="flex items-center justify-between text-slate-400">
-          <span>[04] Mounting RZIA Command HUD</span>
+          <span>[04] Mounting KGIA Command HUD</span>
           <span class="step-badge text-slate-600">WAIT</span>
         </div>
       </div>
@@ -906,7 +937,7 @@
     <header class="sticky top-0 z-30 glass-panel border-b border-slate-800/90">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-4">
         <div class="flex items-center gap-3">
-          <div id="brandSealContainerHeader" onclick="window.handleHeaderLogoClick()" class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/40 flex items-center justify-center text-xl overflow-hidden shadow-md shadow-cyan-500/10 cursor-pointer" title="RZIA Emblem (Directors click to customize)">
+          <div id="brandSealContainerHeader" onclick="handleHeaderLogoClick()" class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/40 flex items-center justify-center text-xl overflow-hidden shadow-md shadow-cyan-500/10 cursor-pointer" title="KGIA Emblem (Directors click to customize)">
             <svg viewBox="0 0 100 100" class="w-8 h-8 text-amber-400 fill-current">
               <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="4"></circle>
               <polygon points="50,15 61,38 86,41 68,58 72,83 50,70 28,83 32,58 14,41 39,38" fill="#f59e0b"></polygon>
@@ -914,11 +945,11 @@
           </div>
           <div>
             <div class="flex items-center gap-2">
-              <span class="font-display font-bold text-xl tracking-wider text-white">RZIA PORTAL</span>
+              <span class="font-display font-bold text-xl tracking-wider text-white">KGIA PORTAL</span>
               <span id="syncBadge" class="px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">CLOUD FIRESTORE ✓</span>
             </div>
             <p class="text-[11px] font-mono text-slate-400 hidden sm:block">
-              RYAN ZHANG INTELLIGENCE AGENCY // CLASSIFIED NETWORK
+              KURTIS GRAVIN INTELLIGENCE AGENCY // CLASSIFIED NETWORK
             </p>
           </div>
         </div>
@@ -935,18 +966,18 @@
           </div>
 
           <!-- SESSION TIMER BADGE -->
-          <button type="button" onclick="window.resetSessionTimer()" id="sessionTimerBadge" class="px-3 py-2 rounded-lg bg-slate-800/95 border border-slate-700 text-xs font-mono text-emerald-400 cursor-pointer" title="Session Inactivity Timer. Click to reset.">⏱ 08:00</button>
+          <button type="button" onclick="resetSessionTimer()" id="sessionTimerBadge" class="px-3 py-2 rounded-lg bg-slate-800/95 border border-slate-700 text-xs font-mono text-emerald-400 cursor-pointer" title="Session Inactivity Timer. Click to reset.">⏱ 08:00</button>
 
-          <button type="button" onclick="window.openCodexModal()" class="px-3 py-2 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-xs font-mono text-amber-300 transition cursor-pointer">
-            📜 <span id="codexHeaderBtnLabel">30-Rank Codex</span>
+          <button type="button" onclick="openCodexModal()" class="px-3 py-2 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-xs font-mono text-amber-300 transition cursor-pointer">
+            📜 <span id="codexHeaderBtnLabel">40-Rank Codex</span>
           </button>
 
           <!-- STRICTLY LOCKED TO GRAHAMWONG ONLY -->
-          <button type="button" id="firebaseConfigBtn" onclick="window.openFirebaseModal()" class="hidden px-3 py-2 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-xs font-mono text-cyan-300 transition cursor-pointer">
+          <button type="button" id="firebaseConfigBtn" onclick="openFirebaseModal()" class="hidden px-3 py-2 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-xs font-mono text-cyan-300 transition cursor-pointer">
             ☁ Cloud Sync
           </button>
 
-          <button type="button" onclick="window.logout()" class="px-3.5 py-2 rounded-lg bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-xs font-mono text-red-300 transition cursor-pointer">
+          <button type="button" onclick="logout()" class="px-3.5 py-2 rounded-lg bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-xs font-mono text-red-300 transition cursor-pointer">
             Logout
           </button>
         </div>
@@ -955,45 +986,45 @@
       <!-- NAVIGATION TABS WITH LIVE NOTIFICATION DOTS -->
       <nav class="tab-rail relative max-w-7xl mx-auto px-4 sm:px-6 flex gap-2 overflow-x-auto border-t border-slate-800/60 pt-2 pb-2">
         <span id="tabPill" class="tab-pill" aria-hidden="true"></span>
-        <button type="button" id="tabBtn-welcome" onclick="window.switchTab('welcome')" class="tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg font-mono text-xs uppercase tracking-wider transition cursor-pointer bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 whitespace-nowrap">
+        <button type="button" id="tabBtn-welcome" onclick="switchTab('welcome')" class="tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg font-mono text-xs uppercase tracking-wider transition cursor-pointer bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 whitespace-nowrap">
           <span class="tab-label"><span class="tab-num">01</span><span class="tab-name">Briefing</span></span>
           <span id="tabDot-welcome" class="hidden tab-notif-dot bg-cyan-400 shadow-[0_0_8px_#7fdcf5]" title="New Briefing Update"></span>
         </button>
-        <button type="button" id="tabBtn-rankings" onclick="window.switchTab('rankings')" class="tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg font-mono text-xs uppercase tracking-wider transition cursor-pointer text-slate-400 hover:text-white hover:bg-slate-800/60 border border-transparent whitespace-nowrap">
+        <button type="button" id="tabBtn-rankings" onclick="switchTab('rankings')" class="tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg font-mono text-xs uppercase tracking-wider transition cursor-pointer text-slate-400 hover:text-white hover:bg-slate-800/60 border border-transparent whitespace-nowrap">
           <span class="tab-label"><span class="tab-num">02</span><span class="tab-name">Rankings</span></span>
           <span id="tabDot-rankings" class="hidden tab-notif-dot bg-amber-400 shadow-[0_0_8px_#fbbf24]" title="Rankings Updated"></span>
         </button>
-        <button type="button" id="tabBtn-assignments" onclick="window.switchTab('assignments')" class="tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg font-mono text-xs uppercase tracking-wider transition cursor-pointer text-slate-400 hover:text-white hover:bg-slate-800/60 border border-transparent whitespace-nowrap">
+        <button type="button" id="tabBtn-assignments" onclick="switchTab('assignments')" class="tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg font-mono text-xs uppercase tracking-wider transition cursor-pointer text-slate-400 hover:text-white hover:bg-slate-800/60 border border-transparent whitespace-nowrap">
           <span class="tab-label"><span class="tab-num">03</span><span class="tab-name">My Assignments</span></span>
           <span id="tabDot-assignments" class="hidden tab-notif-dot bg-emerald-400 shadow-[0_0_8px_#86ebb8]" title="New Assignment or Vote"></span>
         </button>
-        <button type="button" id="tabBtn-council" onclick="window.switchTab('council')" class="tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg font-mono text-xs uppercase tracking-wider transition cursor-pointer text-slate-400 hover:text-white hover:bg-slate-800/60 border border-transparent whitespace-nowrap">
+        <button type="button" id="tabBtn-council" onclick="switchTab('council')" class="tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg font-mono text-xs uppercase tracking-wider transition cursor-pointer text-slate-400 hover:text-white hover:bg-slate-800/60 border border-transparent whitespace-nowrap">
           <span class="tab-label"><span class="tab-num">04</span><span class="tab-name">High Council</span></span>
           <span id="tabDot-council" class="hidden tab-notif-dot bg-amber-400 shadow-[0_0_8px_#fbbf24]" title="New Council Vote or Update"></span>
         </button>
-        <button type="button" id="tabBtn-cmd" onclick="window.switchTab('cmd')" class="tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg font-mono text-xs uppercase tracking-wider transition cursor-pointer text-slate-400 hover:text-white hover:bg-slate-800/60 border border-transparent whitespace-nowrap">
+        <button type="button" id="tabBtn-cmd" onclick="switchTab('cmd')" class="tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg font-mono text-xs uppercase tracking-wider transition cursor-pointer text-slate-400 hover:text-white hover:bg-slate-800/60 border border-transparent whitespace-nowrap">
           <span class="tab-label"><span class="tab-num">05</span><span class="tab-name">Assignment Cmd</span></span>
           <span id="tabDot-cmd" class="hidden tab-notif-dot bg-amber-400 shadow-[0_0_8px_#fbbf24]" title="Submitted Mission Awaiting Approval"></span>
         </button>
-        <button type="button" id="tabBtn-pov" onclick="window.switchTab('pov')" class="tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg font-mono text-xs uppercase tracking-wider transition cursor-pointer text-slate-400 hover:text-white hover:bg-slate-800/60 border border-transparent whitespace-nowrap">
+        <button type="button" id="tabBtn-pov" onclick="switchTab('pov')" class="tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg font-mono text-xs uppercase tracking-wider transition cursor-pointer text-slate-400 hover:text-white hover:bg-slate-800/60 border border-transparent whitespace-nowrap">
           <span class="tab-label"><span class="tab-num">06</span><span class="tab-name">Agent POV</span></span>
         </button>
-        <button type="button" id="tabBtn-roster" onclick="window.switchTab('roster')" class="tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg font-mono text-xs uppercase tracking-wider transition cursor-pointer text-slate-400 hover:text-white hover:bg-slate-800/60 border border-transparent whitespace-nowrap">
+        <button type="button" id="tabBtn-roster" onclick="switchTab('roster')" class="tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg font-mono text-xs uppercase tracking-wider transition cursor-pointer text-slate-400 hover:text-white hover:bg-slate-800/60 border border-transparent whitespace-nowrap">
           <span class="tab-label"><span class="tab-num">07</span><span class="tab-name">Roster Control</span></span>
           <span id="tabDot-roster" class="hidden tab-notif-dot bg-cyan-400 shadow-[0_0_8px_#7fdcf5]" title="Roster Updated"></span>
         </button>
-        <button type="button" id="tabBtn-activity" onclick="window.switchTab('activity')" class="hidden tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg font-mono text-xs uppercase tracking-wider transition cursor-pointer text-slate-400 hover:text-white hover:bg-slate-800/60 border border-transparent whitespace-nowrap">
+        <button type="button" id="tabBtn-activity" onclick="switchTab('activity')" class="hidden tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg font-mono text-xs uppercase tracking-wider transition cursor-pointer text-slate-400 hover:text-white hover:bg-slate-800/60 border border-transparent whitespace-nowrap">
           <span class="tab-label"><span class="tab-num">08</span><span class="tab-name">Activity Monitor</span></span>
         </button>
-        <button type="button" id="tabBtn-ranks" onclick="window.switchTab('ranks')" class="hidden tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg font-mono text-xs uppercase tracking-wider transition cursor-pointer text-slate-400 hover:text-white hover:bg-slate-800/60 border border-transparent whitespace-nowrap">
+        <button type="button" id="tabBtn-ranks" onclick="switchTab('ranks')" class="hidden tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg font-mono text-xs uppercase tracking-wider transition cursor-pointer text-slate-400 hover:text-white hover:bg-slate-800/60 border border-transparent whitespace-nowrap">
           <span class="tab-label"><span class="tab-num">09</span><span class="tab-name">Rank &amp; Name Cmd</span></span>
         </button>
         <!-- RANK 25+ EXCLUSIVE EMERGENCY TAB -->
-        <button type="button" id="tabBtn-emergency" onclick="window.switchTab('emergency')" class="hidden tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg font-mono text-xs uppercase tracking-wider transition cursor-pointer text-red-400 hover:text-red-300 hover:bg-red-950/40 border border-transparent whitespace-nowrap">
+        <button type="button" id="tabBtn-emergency" onclick="switchTab('emergency')" class="hidden tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg font-mono text-xs uppercase tracking-wider transition cursor-pointer text-red-400 hover:text-red-300 hover:bg-red-950/40 border border-transparent whitespace-nowrap">
           <span class="tab-label"><span class="tab-num tab-num-red">🚨</span><span class="tab-name">Emergency</span></span>
           <span id="tabDot-emergency" class="hidden tab-notif-dot bg-red-500 shadow-[0_0_10px_#ef4444]" title="Active Emergency"></span>
         </button>
-        <button type="button" id="tabBtn-sitecontrol" onclick="window.switchTab('sitecontrol')" class="hidden tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg font-mono text-xs uppercase tracking-wider transition cursor-pointer text-slate-400 hover:text-white hover:bg-slate-800/60 border border-transparent whitespace-nowrap">
+        <button type="button" id="tabBtn-sitecontrol" onclick="switchTab('sitecontrol')" class="hidden tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg font-mono text-xs uppercase tracking-wider transition cursor-pointer text-slate-400 hover:text-white hover:bg-slate-800/60 border border-transparent whitespace-nowrap">
           <span class="tab-label"><span class="tab-num">10</span><span class="tab-name">Site Control</span></span>
         </button>
       </nav>
@@ -1009,7 +1040,7 @@
           <span id="globalEmergencyIssuer" class="em-issuer"></span>
         </div>
         <span class="em-siren em-siren-b" aria-hidden="true">🚨</span>
-        <button type="button" id="bannerStandDownBtn" onclick="window.clearAgencyEmergency()" class="hidden em-standdown">Stand Down</button>
+        <button type="button" id="bannerStandDownBtn" onclick="clearAgencyEmergency()" class="hidden em-standdown">Stand Down</button>
       </div>
     </div>
     <div id="emergencyFrame" aria-hidden="true"></div>
@@ -1019,8 +1050,8 @@
         <div class="emergency-screen-title">EMERGENCY</div>
         <div id="emergencyScreenReason" class="text-xl sm:text-3xl font-black uppercase mt-7"></div>
         <div id="emergencyScreenIssuer" class="font-mono text-sm sm:text-lg mt-5 tracking-widest"></div>
-        <div class="mt-8 text-xs sm:text-sm font-bold tracking-[.25em]">RZIA AGENCY-WIDE ALERT</div>
-        <button type="button" id="emergencyOverlayStandDownBtn" onclick="window.clearAgencyEmergency()" class="hidden mt-8 px-7 py-4 rounded-xl bg-white text-red-800 border-4 border-red-950 font-black text-lg tracking-widest hover:bg-red-100">ADMIN: STAND DOWN ALERT</button>
+        <div class="mt-8 text-xs sm:text-sm font-bold tracking-[.25em]">KGIA AGENCY-WIDE ALERT</div>
+        <button type="button" id="emergencyOverlayStandDownBtn" onclick="clearAgencyEmergency()" class="hidden mt-8 px-7 py-4 rounded-xl bg-white text-red-800 border-4 border-red-950 font-black text-lg tracking-widest hover:bg-red-100">ADMIN: STAND DOWN ALERT</button>
       </div>
     </div>
 
@@ -1035,7 +1066,7 @@
             </h2>
             <p id="welcomeUserRankSummary" class="font-mono text-xs text-slate-300 mt-1">◈ Rank 1 — Private | 1 ★ (1/5 toward next rank)</p>
           </div>
-          <button type="button" id="toggleWelcomeEditBtn" onclick="window.toggleWelcomeEditor()" class="px-4 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/50 text-amber-300 font-mono text-xs uppercase tracking-wider transition cursor-pointer">
+          <button type="button" id="toggleWelcomeEditBtn" onclick="toggleWelcomeEditor()" class="px-4 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/50 text-amber-300 font-mono text-xs uppercase tracking-wider transition cursor-pointer">
             ✎ Edit Briefing &amp; Logo
           </button>
         </div>
@@ -1047,7 +1078,7 @@
               <span class="font-mono text-xs text-amber-400 uppercase tracking-widest">DIRECTOR OVERRIDE</span>
               <h3 class="font-display text-xl font-bold text-white">Customize Briefing, Media &amp; Agency Logo</h3>
             </div>
-            <button type="button" onclick="window.toggleWelcomeEditor()" class="text-slate-400 hover:text-white font-mono text-xs cursor-pointer">✕ Close</button>
+            <button type="button" onclick="toggleWelcomeEditor()" class="text-slate-400 hover:text-white font-mono text-xs cursor-pointer">✕ Close</button>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -1073,14 +1104,14 @@
               <input type="text" id="customLogoUrlInput" placeholder="Paste image URL for Logo..." class="flex-1 rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-xs font-mono text-white focus:border-cyan-400 focus:outline-none" />
               <label class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-mono text-slate-200 cursor-pointer transition text-center">
                 📁 Upload File
-                <input type="file" accept="image/*" class="hidden" onchange="window.handleLogoFileUpload(event)" />
+                <input type="file" accept="image/*" class="hidden" onchange="handleLogoFileUpload(event)" />
               </label>
-              <button type="button" onclick="window.resetDefaultLogo()" class="px-3 py-2 rounded-lg bg-red-500/20 text-red-300 font-mono text-xs cursor-pointer">Reset Emblem</button>
+              <button type="button" onclick="resetDefaultLogo()" class="px-3 py-2 rounded-lg bg-red-500/20 text-red-300 font-mono text-xs cursor-pointer">Reset Emblem</button>
             </div>
           </div>
 
           <div class="flex justify-end gap-3">
-            <button type="button" onclick="window.saveWelcomeChanges()" class="px-6 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-display font-bold text-base uppercase tracking-wider transition cursor-pointer">
+            <button type="button" onclick="saveWelcomeChanges()" class="px-6 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-display font-bold text-base uppercase tracking-wider transition cursor-pointer">
               ✓ Publish Updates
             </button>
           </div>
@@ -1089,7 +1120,7 @@
         <div class="glass-panel hud-card-hover rounded-2xl p-6 sm:p-8 space-y-6">
           <div class="border-b border-slate-800 pb-4">
             <span id="displayWelcomeSubtitle" class="font-mono text-xs uppercase tracking-widest text-emerald-400">// CLASSIFIED DIRECTIVE • CLEARANCE VERIFIED</span>
-            <h1 id="displayWelcomeTitle" class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">Welcome to the Ryan Zhang Intelligence Agency</h1>
+            <h1 id="displayWelcomeTitle" class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">Welcome to the Kurtis Gravin Intelligence Agency</h1>
           </div>
           <div id="displayWelcomeBody" class="text-slate-300 leading-relaxed whitespace-pre-line text-sm sm:text-base"></div>
         </div>
@@ -1100,12 +1131,12 @@
         <div class="glass-panel hud-card-hover rounded-2xl p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div>
             <span id="rankingsTierSubtitle" class="font-mono text-xs uppercase tracking-widest text-amber-400">5 STARS PER RANK // 30-TIER HIERARCHY</span>
-            <h2 class="font-display text-3xl font-bold text-white mt-0.5">RZIA Operative Standings</h2>
+            <h2 class="font-display text-3xl font-bold text-white mt-0.5">KGIA Operative Standings</h2>
             <p id="rankingsAdminSubtitle" class="font-mono text-[11px] text-cyan-400 mt-1">
               ● DIRECTOR CLEARANCE: Direct rank jumping &amp; exact star allocation enabled.
             </p>
           </div>
-          <button type="button" onclick="window.openCodexModal()" class="px-4 py-2.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-300 font-mono text-xs uppercase tracking-wider transition cursor-pointer">
+          <button type="button" onclick="openCodexModal()" class="px-4 py-2.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-300 font-mono text-xs uppercase tracking-wider transition cursor-pointer">
             View Rank Codex
           </button>
         </div>
@@ -1176,6 +1207,7 @@
         </div>
         <div class="cc-panel space-y-4">
           <div class="cc-panel-head"><h3>Active Legislative Resolutions</h3><span id="councilResMeta" class="cc-meta"></span></div>
+          <div id="councilClearTools" class="flex justify-end mb-3"></div>
           <div id="councilResolutionsList" class="cc-res-grid"></div>
         </div>
       </section>
@@ -1198,7 +1230,7 @@
         <div id="demotionRequestsPanel" class="glass-panel rounded-2xl p-6 space-y-3 hidden">
           <div class="flex items-center justify-between gap-3 border-b border-slate-800 pb-2">
             <h3 id="demotionPanelTitle" class="font-display text-xl font-bold text-white">Pending Demotion Requests</h3>
-            <button type="button" id="clearDemotionRequestsBtn" onclick="window.clearAllDemotionRequests()" class="hidden px-3 py-1.5 rounded-lg bg-slate-800/70 hover:bg-slate-700/80 border border-slate-500 font-mono text-[11px] text-slate-100 cursor-pointer">🗑 Clear all</button>
+            <button type="button" id="clearDemotionRequestsBtn" onclick="clearAllDemotionRequests()" class="hidden px-3 py-1.5 rounded-lg bg-slate-800/70 hover:bg-slate-700/80 border border-slate-500 font-mono text-[11px] text-slate-100 cursor-pointer">🗑 Clear all</button>
           </div>
           <div id="demotionRequestsList" class="space-y-3"></div>
         </div>
@@ -1209,8 +1241,8 @@
             <div class="sm:col-span-3">
               <label class="block font-mono text-[11px] text-slate-400 mb-1">Target Operatives (tick one or more)</label>
               <div class="flex flex-wrap gap-2 mb-2">
-                <button type="button" onclick="window.selectAllMissionTargets()" class="px-3 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 font-mono text-xs text-cyan-200 cursor-pointer">Select Everyone</button>
-                <button type="button" onclick="window.clearMissionTargets()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 font-mono text-xs text-slate-300 cursor-pointer">Clear Selection</button>
+                <button type="button" onclick="selectAllMissionTargets()" class="px-3 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 font-mono text-xs text-cyan-200 cursor-pointer">Select Everyone</button>
+                <button type="button" onclick="clearMissionTargets()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 font-mono text-xs text-slate-300 cursor-pointer">Clear Selection</button>
               </div>
               <div id="missionTargetUser" role="group" aria-label="Target operatives" onchange="updateMissionTargetCount()" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-72 overflow-y-auto rounded-lg bg-slate-950/60 border border-slate-700 p-2"></div>
               <p class="font-mono text-[10px] text-slate-400 mt-1"><span id="missionTargetCount" class="text-cyan-300 font-bold">0 selected</span> — tick any operatives (admins and junior admins included), or press Select Everyone.</p>
@@ -1238,10 +1270,10 @@
               <div class="flex flex-wrap items-center gap-2">
                 <input type="number" id="missionDurationMinutes" min="1" max="43200" value="60" required class="w-28 rounded-lg bg-slate-950 border border-slate-700 px-3 py-2.5 text-sm font-mono text-cyan-300 focus:border-cyan-400 focus:outline-none" />
                 <div class="flex items-center gap-1.5 flex-wrap">
-                  <button type="button" onclick="window.setMissionDurationPreset(15)" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 font-mono text-xs text-slate-300 cursor-pointer transition">15m</button>
-                  <button type="button" onclick="window.setMissionDurationPreset(60)" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 font-mono text-xs text-slate-300 cursor-pointer transition">1h</button>
-                  <button type="button" onclick="window.setMissionDurationPreset(360)" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 font-mono text-xs text-slate-300 cursor-pointer transition">6h</button>
-                  <button type="button" onclick="window.setMissionDurationPreset(1440)" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 font-mono text-xs text-slate-300 cursor-pointer transition">24h</button>
+                  <button type="button" onclick="setMissionDurationPreset(15)" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 font-mono text-xs text-slate-300 cursor-pointer transition">15m</button>
+                  <button type="button" onclick="setMissionDurationPreset(60)" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 font-mono text-xs text-slate-300 cursor-pointer transition">1h</button>
+                  <button type="button" onclick="setMissionDurationPreset(360)" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 font-mono text-xs text-slate-300 cursor-pointer transition">6h</button>
+                  <button type="button" onclick="setMissionDurationPreset(1440)" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 font-mono text-xs text-slate-300 cursor-pointer transition">24h</button>
                 </div>
               </div>
             </div>
@@ -1264,7 +1296,7 @@
               <h3 class="font-display text-xl font-bold text-white">📋 Missions in progress</h3>
               <p class="font-mono text-[11px] text-slate-400 mt-0.5">One card per mission — every agent you assigned is listed inside it.</p>
             </div>
-            <button type="button" id="clearAllMissionsBtn" onclick="window.clearAllMissions()" class="hidden px-3.5 py-2 rounded-lg bg-red-500/15 hover:bg-red-500/25 border border-red-500/40 font-mono text-xs text-red-200 cursor-pointer">🗑 Clear all missions</button>
+            <button type="button" id="clearAllMissionsBtn" onclick="clearAllMissions()" class="hidden px-3.5 py-2 rounded-lg bg-red-500/15 hover:bg-red-500/25 border border-red-500/40 font-mono text-xs text-red-200 cursor-pointer">🗑 Clear all missions</button>
           </div>
           <div id="adminMissionReviewList" class="space-y-4"></div>
         </div>
@@ -1279,7 +1311,7 @@
         </div>
         <div class="glass-panel rounded-2xl p-6 space-y-4">
           <label class="block font-mono text-xs text-slate-400 mb-1">Select Operative to Monitor</label>
-          <select id="povSelectUser" onchange="window.renderPovMonitor()" class="w-full sm:w-72 rounded-lg bg-slate-950 border border-slate-700 px-3 py-2.5 font-mono text-sm text-cyan-300 focus:outline-none"></select>
+          <select id="povSelectUser" onchange="renderPovMonitor()" class="w-full sm:w-72 rounded-lg bg-slate-950 border border-slate-700 px-3 py-2.5 font-mono text-sm text-cyan-300 focus:outline-none"></select>
         </div>
         <div id="povMonitorDisplay" class="glass-panel rounded-2xl p-6 space-y-6"></div>
       </section>
@@ -1288,7 +1320,7 @@
       <section id="view-roster" class="hidden space-y-6">
         <div class="glass-panel hud-card-hover rounded-2xl p-6 border border-amber-500/30">
           <span class="font-mono text-xs uppercase tracking-widest text-amber-400">DIRECTOR CLEARANCE ONLY</span>
-          <h2 class="font-display text-2xl font-bold text-white">Recruit New RZIA Operative</h2>
+          <h2 class="font-display text-2xl font-bold text-white">Recruit New KGIA Operative</h2>
         </div>
 
         <form id="recruitForm" class="glass-panel rounded-2xl p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -1315,7 +1347,7 @@
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <h3 class="font-display text-2xl font-bold text-white">Active Agency Roster &amp; Admin Privileges</h3>
             <!-- STRICTLY LOCKED TO GRAHAMWONG ONLY -->
-            <button type="button" id="exportBakedHtmlBtn" onclick="window.exportBakedPortalHtml()" class="hidden px-3.5 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 font-mono text-xs text-cyan-300 transition cursor-pointer" title="Download an updated index.html with all recruited operatives permanently saved inside the code (GrahamWong Exclusive)">
+            <button type="button" id="exportBakedHtmlBtn" onclick="exportBakedPortalHtml()" class="hidden px-3.5 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 font-mono text-xs text-cyan-300 transition cursor-pointer" title="Download an updated index.html with all recruited operatives permanently saved inside the code (GrahamWong Exclusive)">
               💾 Save Roster Into HTML File
             </button>
           </div>
@@ -1347,8 +1379,8 @@
             </div>
             <div class="flex items-center gap-3">
               <span class="inline-flex items-center gap-2 font-mono text-[11px] text-emerald-300"><span class="act-live"></span>LIVE</span>
-              <button type="button" onclick="window.exportActivityCsv()" class="px-3.5 py-2 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 font-mono text-xs text-cyan-100 cursor-pointer">⬇ Export CSV</button>
-              <button type="button" id="clearActivityBtn" onclick="window.clearActivityMonitor()" class="px-3.5 py-2 rounded-lg bg-red-700/80 hover:bg-red-600 border border-red-300/60 font-mono text-xs font-bold text-white cursor-pointer">🗑 Clear Monitor</button>
+              <button type="button" onclick="exportActivityCsv()" class="px-3.5 py-2 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 font-mono text-xs text-cyan-100 cursor-pointer">⬇ Export CSV</button>
+              <button type="button" id="clearActivityBtn" onclick="clearActivityMonitor()" class="px-3.5 py-2 rounded-lg bg-red-700/80 hover:bg-red-600 border border-red-300/60 font-mono text-xs font-bold text-white cursor-pointer">🗑 Clear Monitor</button>
             </div>
           </div>
           <div id="activityStats" class="grid grid-cols-2 md:grid-cols-5 gap-3"></div>
@@ -1374,7 +1406,7 @@
           <div id="activityChips" class="flex flex-wrap gap-2"></div>
           <div id="activityTimeline" class="act-timeline"></div>
           <div class="text-center">
-            <button id="activityMoreBtn" type="button" onclick="window.showMoreActivity()" class="hidden px-4 py-2 rounded-lg bg-slate-800/60 border border-slate-600 font-mono text-xs text-slate-200 cursor-pointer">Show older events</button>
+            <button id="activityMoreBtn" type="button" onclick="showMoreActivity()" class="hidden px-4 py-2 rounded-lg bg-slate-800/60 border border-slate-600 font-mono text-xs text-slate-200 cursor-pointer">Show older events</button>
           </div>
         </div>
       </section>
@@ -1392,10 +1424,10 @@
             </p>
           </div>
           <div class="flex items-center gap-2 flex-wrap shrink-0">
-            <button type="button" onclick="window.saveAllRankAndNameChanges(false)" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-display font-bold text-xs uppercase tracking-wider transition cursor-pointer">
+            <button type="button" onclick="saveAllRankAndNameChanges(false)" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-display font-bold text-xs uppercase tracking-wider transition cursor-pointer">
               ✓ Save All Changes
             </button>
-            <button type="button" id="resetRanksConfirmBtn" onclick="window.resetRanksToDefault()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 font-mono text-xs text-slate-300 transition cursor-pointer">
+            <button type="button" id="resetRanksConfirmBtn" onclick="resetRanksToDefault()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 font-mono text-xs text-slate-300 transition cursor-pointer">
               ↺ Reset Default 30 Ranks
             </button>
           </div>
@@ -1423,7 +1455,7 @@
             </div>
             <div class="sm:col-span-5">
               <label class="block font-mono text-[11px] text-slate-400 mb-1">New Rank Title</label>
-              <input type="text" id="newRankTitle" required maxlength="90" placeholder="e.g. Supreme Grand Director of RZIA" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2.5 text-sm text-white focus:border-cyan-400 focus:outline-none" />
+              <input type="text" id="newRankTitle" required maxlength="90" placeholder="e.g. Supreme Grand Director of KGIA" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2.5 text-sm text-white focus:border-cyan-400 focus:outline-none" />
             </div>
             <div class="sm:col-span-3">
               <label class="block font-mono text-[11px] text-slate-400 mb-1">Division</label>
@@ -1454,7 +1486,7 @@
       <section id="view-emergency" class="hidden space-y-6">
         <div class="glass-panel rounded-2xl p-6 border border-red-500/40">
           <span class="font-mono text-xs uppercase tracking-widest text-red-400">AGENCY-WIDE EMERGENCY CHANNEL</span>
-          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-0.5">RZIA Agency Emergency Broadcast</h2>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-0.5">KGIA Agency Emergency Broadcast</h2>
           <p class="font-mono text-xs text-slate-400 mt-1">
             All agents may submit an emergency alert request. Director Admins can approve requests to activate the agency-wide flashing warning.
           </p>
@@ -1466,7 +1498,7 @@
               <label class="block font-mono text-xs text-slate-400 mb-1.5">Emergency Category</label>
               <select
                 id="emergencyCategorySelect"
-                onchange="window.syncEmergencyCategoryPreset()"
+                onchange="syncEmergencyCategoryPreset()"
                 class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-3 font-mono text-xs text-red-300 focus:border-red-400 focus:outline-none"
               >
                 <option value="SECURITY BREACH">SECURITY BREACH — Perimeter / Facility Compromised</option>
@@ -1493,7 +1525,7 @@
           <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
             <button
               type="button"
-              onclick="window.triggerAgencyEmergency()"
+              onclick="triggerAgencyEmergency()"
               class="flex-1 py-4 px-6 rounded-xl bg-gradient-to-r from-red-700 via-red-600 to-red-500 hover:from-red-600 hover:to-red-400 text-white font-display font-bold text-xl tracking-widest uppercase transition shadow-xl shadow-red-600/35 border border-red-300/50 cursor-pointer"
             >
               🚨 SUBMIT / ACTIVATE EMERGENCY
@@ -1501,7 +1533,7 @@
             <button
               type="button"
               id="emergencyStandDownBtn"
-              onclick="window.clearAgencyEmergency()"
+              onclick="clearAgencyEmergency()"
               class="hidden py-4 px-6 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-mono text-xs font-bold uppercase tracking-wider transition cursor-pointer"
             >
               ✓ Stand Down Emergency
@@ -1531,9 +1563,9 @@
           </div>
           <textarea id="siteClosureMessageInput" rows="4" maxlength="1200" placeholder="Enter the message visitors will see while the website is closed..." class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-3 text-sm font-mono text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none"></textarea>
           <div class="flex flex-wrap gap-3">
-            <button type="button" onclick="window.closeWebsiteForMaintenance()" class="px-5 py-3 rounded-xl bg-red-600 hover:bg-red-500 border border-red-300/40 text-white font-display font-bold uppercase tracking-wider transition cursor-pointer">🔒 Close Website</button>
-            <button type="button" onclick="window.reopenWebsite()" class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-display font-bold uppercase tracking-wider transition cursor-pointer">✓ Reopen Website</button>
-            <button type="button" onclick="window.saveSiteClosureMessage()" class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-mono text-xs uppercase tracking-wider transition cursor-pointer">Save Message</button>
+            <button type="button" onclick="closeWebsiteForMaintenance()" class="px-5 py-3 rounded-xl bg-red-600 hover:bg-red-500 border border-red-300/40 text-white font-display font-bold uppercase tracking-wider transition cursor-pointer">🔒 Close Website</button>
+            <button type="button" onclick="reopenWebsite()" class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-display font-bold uppercase tracking-wider transition cursor-pointer">✓ Reopen Website</button>
+            <button type="button" onclick="saveSiteClosureMessage()" class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-mono text-xs uppercase tracking-wider transition cursor-pointer">Save Message</button>
           </div>
           <p class="font-mono text-[11px] text-slate-500">The closure setting is synchronized through the connected Firestore state. For all visitors and devices to receive it, the site must be connected to the same Firebase project.</p>
         </div>
@@ -1548,9 +1580,9 @@
       <button
         type="button"
         id="chatPopoutLauncher"
-        onclick="window.toggleChatPopout(true)"
+        onclick="toggleChatPopout(true)"
         class="inline-flex items-center gap-2.5 px-5 py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 via-cyan-300 to-emerald-300 hover:from-cyan-400 hover:via-white hover:to-emerald-200 cta-shine text-slate-950 font-display font-bold text-base uppercase tracking-wider shadow-[0_10px_30px_rgba(76,198,236,0.4)] border border-cyan-300/60 transition cursor-pointer"
-        title="Open RZIA Operative Chat"
+        title="Open KGIA Operative Chat"
       >
         <span class="text-lg leading-none">💬</span>
         <span>Chat</span>
@@ -1567,7 +1599,7 @@
         <div class="px-4 py-3 bg-slate-950/95 border-b border-slate-800 flex items-center justify-between gap-2">
           <div class="min-w-0">
             <div class="flex items-center gap-2">
-              <span class="font-display font-bold text-lg text-white tracking-wide truncate" id="commsHeaderTitle">RZIA Operative Chat</span>
+              <span class="font-display font-bold text-lg text-white tracking-wide truncate" id="commsHeaderTitle">KGIA Operative Chat</span>
               <span id="commsCountBadge" class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 font-mono text-[10px] text-emerald-300 shrink-0">● LIVE</span>
             </div>
             <p id="commsModeTagline" class="font-mono text-[10px] text-cyan-400 truncate">ENCRYPTED AGENCY CHANNEL // AUTO-SAVED</p>
@@ -1576,7 +1608,7 @@
             <button
               type="button"
               id="commsClearBtn"
-              onclick="window.clearCommsHistory()"
+              onclick="clearCommsHistory()"
               class="hidden px-2 py-1 rounded bg-red-500/15 hover:bg-red-500/25 border border-red-500/40 font-mono text-[10px] text-red-300 cursor-pointer"
               title="Clear Global Chat Log"
             >
@@ -1584,7 +1616,7 @@
             </button>
             <button
               type="button"
-              onclick="window.toggleChatPopoutExpand()"
+              onclick="toggleChatPopoutExpand()"
               class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 font-mono text-xs text-cyan-300 cursor-pointer"
               title="Expand / Compact Chat Width"
             >
@@ -1592,7 +1624,7 @@
             </button>
             <button
               type="button"
-              onclick="window.toggleChatPopout(false)"
+              onclick="toggleChatPopout(false)"
               class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 font-mono text-xs text-slate-300 cursor-pointer"
               title="Minimize Chat"
             >
@@ -1607,7 +1639,7 @@
             <button
               type="button"
               id="commsGlobalBtn"
-              onclick="window.selectCommsTarget('GLOBAL')"
+              onclick="selectCommsTarget('GLOBAL')"
               class="px-2.5 py-1 rounded-lg font-mono text-[11px] font-bold uppercase tracking-wider transition cursor-pointer bg-cyan-500/20 text-cyan-300 border border-cyan-500/40"
             >
               🌐 Global Chat
@@ -1616,7 +1648,7 @@
               <span class="font-mono text-[10px] text-emerald-400 shrink-0">🔒 DM:</span>
               <select
                 id="commsDmRecipientSelect"
-                onchange="window.selectCommsTarget(this.value || 'GLOBAL')"
+                onchange="selectCommsTarget(this.value || 'GLOBAL')"
                 class="w-full bg-transparent font-mono text-[11px] text-white focus:outline-none cursor-pointer"
               ></select>
             </div>
@@ -1632,7 +1664,7 @@
               <select id="commsMuteTargetSelect" class="rounded bg-slate-950 border border-slate-700 px-2 py-1 font-mono text-[11px] text-white focus:outline-none max-w-[115px]"></select>
               <input type="number" id="commsMuteMinutesInput" min="1" max="1440" value="5" class="w-12 rounded bg-slate-950 border border-slate-700 px-1.5 py-1 font-mono text-[11px] text-amber-300 text-center focus:outline-none" />
               <span class="font-mono text-[10px] text-slate-400">m</span>
-              <button type="button" onclick="window.muteOperativeComms()" class="px-2 py-1 rounded bg-red-500/25 hover:bg-red-500/35 border border-red-500/40 font-mono text-[10px] text-red-200 font-bold cursor-pointer">
+              <button type="button" onclick="muteOperativeComms()" class="px-2 py-1 rounded bg-red-500/25 hover:bg-red-500/35 border border-red-500/40 font-mono text-[10px] text-red-200 font-bold cursor-pointer">
                 Mute
               </button>
             </div>
@@ -1656,7 +1688,7 @@
             id="commsMessageInput"
             maxlength="400"
             autocomplete="off"
-            placeholder="Send message to RZIA Chat..."
+            placeholder="Send message to KGIA Chat..."
             class="flex-1 min-w-0 rounded-xl bg-slate-900 border border-slate-700 px-3 py-2.5 text-xs font-mono text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none"
           />
           <button
@@ -1678,10 +1710,10 @@
     <div class="glass-panel rounded-2xl max-w-3xl w-full max-h-[85vh] flex flex-col overflow-hidden border border-amber-500/40">
       <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between">
         <div>
-          <span class="font-mono text-[10px] uppercase tracking-widest text-amber-400">RZIA OFFICIAL HIERARCHY</span>
-          <h3 id="codexModalTitle" class="font-display text-2xl font-bold text-white">30-Rank Command &amp; Star Codex</h3>
+          <span class="font-mono text-[10px] uppercase tracking-widest text-amber-400">KGIA OFFICIAL HIERARCHY</span>
+          <h3 id="codexModalTitle" class="font-display text-2xl font-bold text-white">40-Rank Command &amp; Star Codex</h3>
         </div>
-        <button type="button" onclick="window.closeCodexModal()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 font-mono text-xs text-slate-300 cursor-pointer">
+        <button type="button" onclick="closeCodexModal()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 font-mono text-xs text-slate-300 cursor-pointer">
           ✕ Close
         </button>
       </div>
@@ -1699,7 +1731,7 @@
           <span class="font-mono text-[10px] uppercase tracking-widest text-cyan-400">SYSTEM OWNER CLOUD CONTROL</span>
           <h3 class="font-display text-2xl font-bold text-white">Firebase Cloud Firestore Configuration</h3>
         </div>
-        <button type="button" onclick="window.closeFirebaseModal()" class="text-slate-400 hover:text-white font-mono text-xs cursor-pointer">✕ Close</button>
+        <button type="button" onclick="closeFirebaseModal()" class="text-slate-400 hover:text-white font-mono text-xs cursor-pointer">✕ Close</button>
       </div>
       <p class="font-mono text-xs text-slate-400">
         Paste your Firebase Web App <code class="text-cyan-300">firebaseConfig</code> JSON below to sync rosters, ranks, council resolutions, and chat across all devices.
@@ -1707,18 +1739,18 @@
       <textarea id="firebaseConfigInput" rows="9" class="w-full rounded-xl bg-slate-950 border border-slate-700 p-3 font-mono text-xs text-cyan-200 focus:border-cyan-400 focus:outline-none"></textarea>
       <div class="flex items-center justify-between gap-3 pt-2">
         <div class="flex items-center gap-2">
-          <button type="button" onclick="window.disconnectFirebase()" class="px-4 py-2 rounded-lg bg-red-500/15 hover:bg-red-500/25 border border-red-500/40 font-mono text-xs text-red-300 cursor-pointer">
+          <button type="button" onclick="disconnectFirebase()" class="px-4 py-2 rounded-lg bg-red-500/15 hover:bg-red-500/25 border border-red-500/40 font-mono text-xs text-red-300 cursor-pointer">
             Disconnect Cloud
           </button>
-          <button type="button" id="syncNowBtn" onclick="window.forceCloudSync()" class="px-4 py-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/50 font-mono text-xs text-emerald-200 cursor-pointer">
+          <button type="button" id="syncNowBtn" onclick="forceCloudSync()" class="px-4 py-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/50 font-mono text-xs text-emerald-200 cursor-pointer">
             ⟳ Sync Now
           </button>
         </div>
         <div class="flex items-center gap-2">
-          <button type="button" onclick="window.closeFirebaseModal()" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 font-mono text-xs text-slate-300 cursor-pointer">
+          <button type="button" onclick="closeFirebaseModal()" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 font-mono text-xs text-slate-300 cursor-pointer">
             Cancel
           </button>
-          <button type="button" onclick="window.saveFirebaseConfig()" class="px-5 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-display font-bold text-sm uppercase tracking-wider cursor-pointer">
+          <button type="button" onclick="saveFirebaseConfig()" class="px-5 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-display font-bold text-sm uppercase tracking-wider cursor-pointer">
             Save &amp; Connect
           </button>
         </div>
@@ -1727,44 +1759,53 @@
   </div>
 
   <script>
-    (function() {
-    // Complete 30-Rank RZIA Hierarchy Codex
-    const RZIA_RANKS = [
-      { rank: 1, division: "I. Field & Tactical", symbol: "◈", title: "Private" },
-      { rank: 2, division: "I. Field & Tactical", symbol: "◈◈", title: "Private First Class" },
-      { rank: 3, division: "I. Field & Tactical", symbol: "🛡️", title: "Starting Special Agent" },
-      { rank: 4, division: "I. Field & Tactical", symbol: "🛡️★", title: "Special Agent" },
-      { rank: 5, division: "I. Field & Tactical", symbol: "⚔️", title: "Division Special Agent" },
-      { rank: 6, division: "I. Field & Tactical", symbol: "⚔️★", title: "Supervisory Special Agent" },
-      { rank: 7, division: "I. Field & Tactical", symbol: "🕶️", title: "Undercover Agent" },
-      { rank: 8, division: "I. Field & Tactical", symbol: "🎖️", title: "Special Agent in Charge" },
-      { rank: 9, division: "II. Senior Enlisted", symbol: "🧭", title: "Directorship Agent" },
-      { rank: 10, division: "II. Senior Enlisted", symbol: "🧭★", title: "Head-Directorship Agent" },
-      { rank: 11, division: "III. Warrant & Specialist", symbol: "⚡", title: "Chief Agent" },
-      { rank: 12, division: "III. Warrant & Specialist", symbol: "🔰", title: "Second Lieutenant Agent of the RZIA" },
-      { rank: 13, division: "IV. Commissioned Officers", symbol: "🔰★", title: "First Lieutenant Agent of the RZIA" },
-      { rank: 14, division: "IV. Commissioned Officers", symbol: "⭐", title: "General Agent of the RZIA" },
-      { rank: 15, division: "IV. Commissioned Officers", symbol: "🪖", title: "Commander-In-Chief Agent of the RZIA Army" },
-      { rank: 16, division: "IV. Commissioned Officers", symbol: "⚓", title: "Commander-In-Chief Agent of the RZIA Navy" },
-      { rank: 17, division: "IV. Commissioned Officers", symbol: "✈️", title: "Commander-In-Chief Agent of the RZIA Air-Force" },
-      { rank: 18, division: "IV. Commissioned Officers", symbol: "🔬", title: "Assistant Head Commander-In-Chief Agent of the RZIA Scientific Division" },
-      { rank: 19, division: "IV. Commissioned Officers", symbol: "🕵️", title: "Assistant Head Commander-In-Chief Agent of the RZIA Undercover Division" },
-      { rank: 20, division: "IV. Commissioned Officers", symbol: "🎖️⚔️", title: "Assistant Head Commander-In-Chief Agent of the RZIA Military Division" },
-      { rank: 21, division: "V. Senior Master Command", symbol: "🧠", title: "Assistant Head Commander-In-Chief Agent of the RZIA Intelligence Division" },
-      { rank: 22, division: "V. Senior Master Command", symbol: "⚜️", title: "High Command Strategic Officer of the RZIA" },
-      { rank: 23, division: "V. Senior Master Command", symbol: "🕶️👑", title: "General of RZIA Full Undercover Division" },
-      { rank: 24, division: "V. Senior Master Command", symbol: "⚔️👑", title: "General of RZIA Full Military Division" },
-      { rank: 25, division: "V. Senior Master Command", symbol: "🌐👑", title: "General of RZIA Intelligence" },
-      { rank: 26, division: "V. Senior Master Command", symbol: "📋★", title: "Mission Assignment Agent in Charge" },
-      { rank: 27, division: "V. Senior Master Command", symbol: "⚖️★", title: "RZIA Public Enforcement Director" },
-      { rank: 28, division: "V. Senior Master Command", symbol: "🏛️★", title: "Official Director of Ranking Systems and Internal Affairs" },
-      { rank: 29, division: "V. Senior Master Command", symbol: "🦅★", title: "Official Assistant Director of the Ryan Zhang Intelligence Armed Force" },
-      { rank: 30, division: "V. Senior Master Command", symbol: "👑★👑", title: "Official Director of the Ryan Zhang Intelligence Agency" }
+    // Complete 40-Rank KGIA Hierarchy Codex
+    const KGIA_RANKS = [
+      { rank: 1, division: "I. Field & Tactical", symbol: "◈", title: "Recruit" },
+      { rank: 2, division: "I. Field & Tactical", symbol: "◈◈", title: "Junior Operative" },
+      { rank: 3, division: "I. Field & Tactical", symbol: "🛡️", title: "Field Operative" },
+      { rank: 4, division: "I. Field & Tactical", symbol: "🛡️★", title: "Senior Field Operative" },
+      { rank: 5, division: "I. Field & Tactical", symbol: "⚔️", title: "Special Agent" },
+      { rank: 6, division: "I. Field & Tactical", symbol: "⚔️★", title: "Senior Special Agent" },
+      { rank: 7, division: "I. Field & Tactical", symbol: "🕶️", title: "Covert Operative" },
+      { rank: 8, division: "I. Field & Tactical", symbol: "🎖️", title: "Lead Field Agent" },
+      { rank: 9, division: "II. Senior Enlisted", symbol: "🧭", title: "Section Supervisor" },
+      { rank: 10, division: "II. Senior Enlisted", symbol: "🧭★", title: "Senior Section Supervisor" },
+      { rank: 11, division: "II. Senior Enlisted", symbol: "⚡", title: "Chief Operative" },
+      { rank: 12, division: "III. Warrant & Specialist", symbol: "🔰", title: "Warrant Officer" },
+      { rank: 13, division: "III. Warrant & Specialist", symbol: "🔰★", title: "Senior Warrant Officer" },
+      { rank: 14, division: "III. Warrant & Specialist", symbol: "⭐", title: "Lieutenant" },
+      { rank: 15, division: "III. Warrant & Specialist", symbol: "⭐★", title: "Senior Lieutenant" },
+      { rank: 16, division: "IV. Commissioned Command", symbol: "🪖", title: "Captain" },
+      { rank: 17, division: "IV. Commissioned Command", symbol: "⚓", title: "Major" },
+      { rank: 18, division: "IV. Commissioned Command", symbol: "✈️", title: "Lieutenant Colonel" },
+      { rank: 19, division: "IV. Commissioned Command", symbol: "🔬", title: "Colonel" },
+      { rank: 20, division: "IV. Commissioned Command", symbol: "🕵️", title: "Senior Colonel" },
+      { rank: 21, division: "IV. Commissioned Command", symbol: "🎖️⚔️", title: "Brigadier" },
+      { rank: 22, division: "V. Strategic Command", symbol: "🧠", title: "Major General" },
+      { rank: 23, division: "V. Strategic Command", symbol: "⚜️", title: "Lieutenant General" },
+      { rank: 24, division: "V. Strategic Command", symbol: "🕶️👑", title: "General" },
+      { rank: 25, division: "V. Strategic Command", symbol: "⚔️👑", title: "Chief General" },
+      { rank: 26, division: "V. Strategic Command", symbol: "🌐👑", title: "Director of Operations" },
+      { rank: 27, division: "V. Strategic Command", symbol: "📋★", title: "Director of Missions" },
+      { rank: 28, division: "V. Strategic Command", symbol: "⚖️★", title: "Director of Enforcement" },
+      { rank: 29, division: "V. Strategic Command", symbol: "🏛️★", title: "Deputy Agency Director" },
+      { rank: 30, division: "V. Strategic Command", symbol: "🦅★", title: "Agency Director" },
+      { rank: 31, division: "VI. Executive Directorate", symbol: "🟢", title: "Deputy Division Director" },
+      { rank: 32, division: "VI. Executive Directorate", symbol: "🟢★", title: "Division Director" },
+      { rank: 33, division: "VI. Executive Directorate", symbol: "🌿", title: "Chief of Staff" },
+      { rank: 34, division: "VI. Executive Directorate", symbol: "🌿★", title: "Executive Director" },
+      { rank: 35, division: "VII. High Council", symbol: "🌟", title: "Council Secretary" },
+      { rank: 36, division: "VII. High Council", symbol: "🌟★", title: "High Council Member" },
+      { rank: 37, division: "VII. High Council", symbol: "👑", title: "High Council Chair" },
+      { rank: 38, division: "VIII. Supreme Command", symbol: "👑⚜️", title: "Deputy Supreme Director" },
+      { rank: 39, division: "VIII. Supreme Command", symbol: "🏆", title: "Supreme Director" },
+      { rank: 40, division: "VIII. Supreme Command", symbol: "🦁👑", title: "Founder & Grand Director" }
     ];
 
     function sanitizeRanksArray(list) {
       if (!Array.isArray(list) || list.length === 0) {
-        return JSON.parse(JSON.stringify(RZIA_RANKS));
+        return JSON.parse(JSON.stringify(KGIA_RANKS));
       }
       const cleaned = list
         .filter(item => item && typeof item === "object" && String(item.title || "").trim())
@@ -1773,18 +1814,29 @@
           division: String(item.division || "I. Field & Tactical").trim() || "I. Field & Tactical",
           symbol: String(item.symbol || "◈").trim() || "◈",
           title: String(item.title).trim()
+            .replace(/RZIA/gi, "KGIA")
+            .replace(/Ryan\\s+Zhang\\s+Intelligence\\s+Agency/gi, "Kurtis Gravin Intelligence Agency")
         }));
-      return cleaned.length > 0 ? cleaned : JSON.parse(JSON.stringify(RZIA_RANKS));
+      if (cleaned.length === 0) return JSON.parse(JSON.stringify(KGIA_RANKS));
+      while (cleaned.length < 40) {
+        const next = KGIA_RANKS[cleaned.length];
+        cleaned.push({ ...next, rank: cleaned.length + 1 });
+      }
+      return cleaned;
     }
 
     function getRankList() {
       if (typeof appState !== "undefined" && appState) {
-        if (!Array.isArray(appState.ranks) || appState.ranks.length === 0) {
-          appState.ranks = sanitizeRanksArray(RZIA_RANKS);
+        const normalizedRanks = sanitizeRanksArray(
+          Array.isArray(appState.ranks) && appState.ranks.length ? appState.ranks : KGIA_RANKS
+        );
+        if (JSON.stringify(appState.ranks) !== JSON.stringify(normalizedRanks)) {
+          appState.ranks = normalizedRanks;
+          if (typeof persistState === "function") persistState(false, false);
         }
         return appState.ranks;
       }
-      return sanitizeRanksArray(RZIA_RANKS);
+      return sanitizeRanksArray(KGIA_RANKS);
     }
 
     function getMaxStars() {
@@ -1793,13 +1845,13 @@
 
     // 7 Specialized High Council Ministerial Seats
     const COUNCIL_ROLES_META = [
-      "RZIA Director of Military Integrity and Strategy",
-      "RZIA Director of Undercover Intelligence",
-      "RZIA Director of Ranking Systems",
-      "RZIA Director of Homeland Security",
-      "RZIA Director of International Threats and Foreign Affairs",
-      "RZIA Chapter President of Ryan Country",
-      "RZIA Speaker of the Council"
+      "KGIA Director of Military Integrity and Strategy",
+      "KGIA Director of Undercover Intelligence",
+      "KGIA Director of Ranking Systems",
+      "KGIA Director of Homeland Security",
+      "KGIA Director of International Threats and Foreign Affairs",
+      "KGIA Chapter President of Kurtis Country",
+      "KGIA Speaker of the Council"
     ];
 
     // Mission Urgency Priority Order
@@ -1810,12 +1862,12 @@
     };
 
     // Default Portal State with Permanent Operatives
-    /* __RZIA_DEFAULT_STATE_START__ */
+    /* __KGIA_DEFAULT_STATE_START__ */
     const DEFAULT_STATE = {
       "welcome": {
         "subtitle": "// CLASSIFIED DIRECTIVE • CLEARANCE VERIFIED",
-        "title": "Welcome to the Ryan Zhang Intelligence Agency",
-        "body": "Operatives,\n\nYou have entered the official encrypted command network of the Ryan Zhang Intelligence Agency (RZIA).\n\n- Every 5 stars earned advances an operative by 1 full rank across our 30-tier command hierarchy.\n- Monitor your rank progression and complete active missions dispatched by High Command.",
+        "title": "Welcome to the Kurtis Gravin Intelligence Agency",
+        "body": "Operatives,\n\nYou have entered the official encrypted command network of the Kurtis Gravin Intelligence Agency (KGIA).\n\n- Every 5 stars earned advances an operative by 1 full rank across our 40-tier command hierarchy.\n- Monitor your rank progression and complete active missions dispatched by High Command.",
         "customLogoUrl": ""
       },
       "users": [
@@ -1828,7 +1880,7 @@
           "isAdmin": true,
           "isJuniorAdmin": false,
           "councilRoles": [
-            "RZIA Speaker of the Council"
+            "KGIA Speaker of the Council"
           ]
         },
         {
@@ -1872,7 +1924,9 @@
           "councilRoles": []
         }
       ],
-      "deletedUserIds": [],
+       "deletedUserIds": [],
+      "deletedAssignmentIds": [],
+      "deletedResolutionIds": [],
       "assignments": [],
       "resolutions": [],
       "demotionRequests": [],
@@ -1890,12 +1944,12 @@
         "issuedAt": 0
       },
       "siteClosure": { "closed": false, "message": "The website is temporarily unavailable. Please try again later." },
-      "ranks": JSON.parse(JSON.stringify(RZIA_RANKS)),
+      "ranks": JSON.parse(JSON.stringify(KGIA_RANKS)),
       "ranksUpdatedAt": 0
     };
-    /* __RZIA_DEFAULT_STATE_END__ */
+    /* __KGIA_DEFAULT_STATE_END__ */
 
-    /* __RZIA_DEFAULT_FB_START__ */
+    /* __KGIA_DEFAULT_FB_START__ */
     const DEFAULT_FIREBASE_CONFIG = {
       "apiKey": "AIzaSyBH5w_8GbeBjyc2e5savFgjeWdD0VHO2PY",
       "authDomain": "rzia-6d8d2.firebaseapp.com",
@@ -1905,7 +1959,7 @@
       "appId": "1:129862616387:web:ec57207ad7f130411b5bf6",
       "measurementId": "G-ZJFM8W341F"
     };
-    /* __RZIA_DEFAULT_FB_END__ */
+    /* __KGIA_DEFAULT_FB_END__ */
 
     const SAFE_ID = /^[A-Za-z0-9_.:-]{1,80}$/;
     const PBKDF2_ITERATIONS = 100000;
@@ -2212,12 +2266,13 @@
         const director = map.get("admin_graham");
         director.isAdmin = true;
         director.isJuniorAdmin = false;
-        director.stars = DEFAULT_STATE.users[0].stars; // owner rank is permanently locked
+        director.isSeniorAdmin = false;
       }
       return Array.from(map.values()).map(u => ({
         ...u,
         isAdmin: Boolean(u.isAdmin || u.id === "admin_graham"),
-        isJuniorAdmin: Boolean(u.isJuniorAdmin && !u.isAdmin && u.id !== "admin_graham")
+        isSeniorAdmin: Boolean(u.isSeniorAdmin && !u.isAdmin && u.id !== "admin_graham"),
+        isJuniorAdmin: Boolean(u.isJuniorAdmin && !u.isAdmin && !u.isSeniorAdmin && u.id !== "admin_graham")
       }));
     }
 
@@ -2241,6 +2296,15 @@
         ...(vaultFallback && Array.isArray(vaultFallback.deletedUserIds) ? vaultFallback.deletedUserIds : []),
         ...(Array.isArray(storedDeleted) ? storedDeleted : [])
       ])).filter(id => id !== "admin_graham");
+
+      const deletedAssignmentIds = Array.from(new Set([
+        ...(Array.isArray(raw.deletedAssignmentIds) ? raw.deletedAssignmentIds : []),
+        ...(vaultFallback && Array.isArray(vaultFallback.deletedAssignmentIds) ? vaultFallback.deletedAssignmentIds : [])
+      ]));
+      const deletedResolutionIds = Array.from(new Set([
+        ...(Array.isArray(raw.deletedResolutionIds) ? raw.deletedResolutionIds : []),
+        ...(vaultFallback && Array.isArray(vaultFallback.deletedResolutionIds) ? vaultFallback.deletedResolutionIds : [])
+      ]));
 
       const primaryUsers = Array.isArray(raw.users) && raw.users.length > 0 ? raw.users : base.users;
       const backupUsers = isCloudAuthoritative
@@ -2348,8 +2412,10 @@
         welcome: { ...base.welcome, ...(raw.welcome || {}) },
         users: mergedUsers,
         deletedUserIds,
-        assignments: (Array.isArray(raw.assignments) ? raw.assignments : []).filter(a => a && SAFE_ID.test(String(a.id)) && a.status !== "APPROVED"),
-        resolutions: (Array.isArray(raw.resolutions) ? raw.resolutions : []).filter(r => r && SAFE_ID.test(String(r.id))),
+        deletedAssignmentIds,
+        deletedResolutionIds,
+        assignments: (Array.isArray(raw.assignments) ? raw.assignments : []).filter(a => a && SAFE_ID.test(String(a.id)) && a.status !== "APPROVED" && !deletedAssignmentIds.includes(a.id)),
+        resolutions: (Array.isArray(raw.resolutions) ? raw.resolutions : []).filter(r => r && SAFE_ID.test(String(r.id)) && !deletedResolutionIds.includes(r.id)),
         demotionRequests: (Array.isArray(raw.demotionRequests) ? raw.demotionRequests : []).filter(r => r && /^[A-Za-z0-9_.:-]{1,80}$/.test(String(r.id))).slice(-100),
         messages: mergedMessages,
         directMessages: mergedDirectMessages,
@@ -2655,7 +2721,7 @@
     }
 
     function launchConfetti() {
-      const colors = ["#4cc6ec", "#86ebb8", "#ffffff", "#7fdcf5", "#fbbf24"];
+      const colors = ["#b69cff", "#86ebb8", "#ffffff", "#7fdcf5", "#fbbf24"];
       for (let i = 0; i < 28; i++) {
         const piece = document.createElement("div");
         piece.className = "confetti-piece";
@@ -2686,19 +2752,35 @@
     }
 
     function isAdminUser(user = getCurrentUser()) {
-      return Boolean(user && (user.isAdmin || user.id === "admin_graham"));
+      return Boolean(user && (user.id === "admin_graham" || (user.isAdmin && !user.isSeniorAdmin)));
+    }
+
+    function isSeniorAdminUser(user = getCurrentUser()) {
+      return Boolean(user && !isAdminUser(user) && user.isSeniorAdmin);
     }
 
     function isJuniorAdminUser(user = getCurrentUser()) {
-      return Boolean(user && !isAdminUser(user) && user.isJuniorAdmin);
+      return Boolean(user && !isAdminUser(user) && !isSeniorAdminUser(user) && user.isJuniorAdmin);
     }
 
     function canJuniorAdminManageTarget(targetUser, actorUser = getCurrentUser()) {
-      if (!targetUser || !actorUser) return false;
-      if (targetUser.id === actorUser.id || targetUser.id === "admin_graham") return false;
+      if (!targetUser || !actorUser || targetUser.id === actorUser.id) return false;
+      if (isAdminUser(targetUser) || isSeniorAdminUser(targetUser)) return false;
       const actorRank = getRankDetails(actorUser.stars).rankNumber;
       const targetRank = getRankDetails(targetUser.stars).rankNumber;
       return targetRank < actorRank;
+    }
+
+    // Rank policy: users with admin clearance may edit their own rank, but no other
+    // admin's rank. Senior Admins control Junior Admins and standard operatives.
+    // Junior Admins can manage only lower-ranked non-admin operatives.
+    function canChangeUserRank(actorUser, targetUser) {
+      if (!actorUser || !targetUser) return false;
+      if (actorUser.id === targetUser.id) return isAdminUser(actorUser) || isSeniorAdminUser(actorUser);
+      if (isAdminUser(targetUser) || isSeniorAdminUser(targetUser)) return false;
+      if (isAdminUser(actorUser) || isSeniorAdminUser(actorUser)) return true;
+      if (isJuniorAdminUser(actorUser)) return canJuniorAdminManageTarget(targetUser, actorUser);
+      return false;
     }
 
     // Everyone currently seated on the High Council (any seat) is a required voter.
@@ -2707,7 +2789,7 @@
     }
 
     function isSpeakerUser(user = getCurrentUser()) {
-      return Boolean(user && Array.isArray(user.councilRoles) && user.councilRoles.includes("RZIA Speaker of the Council"));
+      return Boolean(user && Array.isArray(user.councilRoles) && user.councilRoles.includes("KGIA Speaker of the Council"));
     }
 
     function requireAdminAccess() {
@@ -3039,7 +3121,12 @@
       const delUsers = new Set([...(cloud.deletedUserIds || []), ...(local.deletedUserIds || [])]);
       out.deletedUserIds = Array.from(delUsers);
       out.users = mergeById(local.users, cloud.users, lastCloudIds.users, id => !delUsers.has(id));
-      out.assignments = mergeById(local.assignments, cloud.assignments, lastCloudIds.assignments);
+      const deletedAssignmentIds = Array.from(new Set([...(cloud.deletedAssignmentIds || []), ...(local.deletedAssignmentIds || [])]));
+      const deletedResolutionIds = Array.from(new Set([...(cloud.deletedResolutionIds || []), ...(local.deletedResolutionIds || [])]));
+      out.deletedAssignmentIds = deletedAssignmentIds;
+      out.deletedResolutionIds = deletedResolutionIds;
+      out.assignments = mergeById(local.assignments, cloud.assignments, lastCloudIds.assignments, id => !deletedAssignmentIds.includes(id))
+        .filter(a => a && !deletedAssignmentIds.includes(a.id));
       out.emergencyRequests = mergeById(local.emergencyRequests, cloud.emergencyRequests, lastCloudIds.emergencyRequests);
       const cloudDem = new Map((Array.isArray(cloud.demotionRequests) ? cloud.demotionRequests : []).filter(r => r && r.id).map(r => [r.id, r]));
       out.demotionRequests = mergeById(local.demotionRequests, cloud.demotionRequests, lastCloudIds.demotionRequests).map(r => {
@@ -3048,12 +3135,14 @@
       });
 
       const cloudRes = new Map((Array.isArray(cloud.resolutions) ? cloud.resolutions : []).filter(r => r && r.id).map(r => [r.id, r]));
-      out.resolutions = mergeById(local.resolutions, cloud.resolutions, lastCloudIds.resolutions).map(r => {
-        const c = cloudRes.get(r.id);
-        if (!c) return r;
-        const votes = { ...(c.votes || {}), ...(r.votes || {}) };
-        return (c.status && c.status !== "OPEN" && r.status === "OPEN") ? { ...r, ...c, votes } : { ...r, votes };
-      });
+      out.resolutions = mergeById(local.resolutions, cloud.resolutions, lastCloudIds.resolutions, id => !deletedResolutionIds.includes(id))
+        .filter(r => r && !deletedResolutionIds.includes(r.id))
+        .map(r => {
+          const c = cloudRes.get(r.id);
+          if (!c) return r;
+          const votes = { ...(c.votes || {}), ...(r.votes || {}) };
+          return (c.status && c.status !== "OPEN" && r.status === "OPEN") ? { ...r, ...c, votes } : { ...r, votes };
+        });
 
       if ((Number(cloud.ranksUpdatedAt) || 0) > (Number(local.ranksUpdatedAt) || 0) && Array.isArray(cloud.ranks) && cloud.ranks.length) {
         out.ranks = cloud.ranks;
@@ -3349,7 +3438,7 @@
         { at: 20, step: 1, label: "AUTHENTICATING OPERATIVE CREDENTIALS..." },
         { at: 48, step: 2, label: "SYNCING ENCRYPTED FIRESTORE NODE..." },
         { at: 76, step: 3, label: "DECRYPTING HIGH COUNCIL & MISSION FILES..." },
-        { at: 96, step: 4, label: "MOUNTING RZIA COMMAND HUD..." }
+        { at: 96, step: 4, label: "MOUNTING KGIA COMMAND HUD..." }
       ];
 
       loginLoadingTimer = setInterval(() => {
@@ -3546,7 +3635,7 @@
         const el = document.getElementById(id);
         if (!el) return;
         if (customUrl) {
-          el.innerHTML = `<img src="${escapeHtml(customUrl)}" alt="RZIA Logo" class="w-full h-full object-cover" />`;
+          el.innerHTML = `<img src="${escapeHtml(customUrl)}" alt="KGIA Logo" class="w-full h-full object-cover" />`;
         } else {
           el.innerHTML = `
             <svg viewBox="0 0 100 100" class="${sizeClass} text-amber-400 fill-current">
@@ -3587,7 +3676,7 @@
         if (urlInput) urlInput.value = dataUrl;
         renderLogos();
         await persistState(true);
-        showToast("Custom RZIA logo uploaded & applied across portal.", "success");
+        showToast("Custom KGIA logo uploaded & applied across portal.", "success");
       };
       reader.readAsDataURL(file);
     }
@@ -3599,7 +3688,7 @@
       if (urlInput) urlInput.value = "";
       renderLogos();
       await persistState(true);
-      showToast("Restored default RZIA star insignia.", "info");
+      showToast("Restored default KGIA star insignia.", "info");
     }
 
     // =========================================================
@@ -3636,6 +3725,7 @@
           username: u.username,
           stars: Number(u.stars) || 1,
           isAdmin: Boolean(u.isAdmin),
+          isSeniorAdmin: Boolean(u.isSeniorAdmin),
           isJuniorAdmin: Boolean(u.isJuniorAdmin),
           councilRoles: Array.isArray(u.councilRoles) ? u.councilRoles.slice() : [],
           pw: u.passHash || u.password || "",
@@ -4143,7 +4233,8 @@
       if (!user) return;
       const admin = isAdminUser(user);
       const junior = isJuniorAdminUser(user);
-      const vis = { cmd: admin || junior, activity: admin || junior, pov: admin, roster: admin, ranks: admin, emergency: true, sitecontrol: admin };
+      const senior = isSeniorAdminUser(user);
+      const vis = { cmd: admin || junior || senior, activity: admin || junior || senior, pov: admin, roster: admin, ranks: admin || senior, emergency: true, sitecontrol: admin };
       Object.keys(vis).forEach(t => {
         const b = document.getElementById(`tabBtn-${t}`);
         if (b) b.classList.toggle("hidden", !vis[t]);
@@ -4194,12 +4285,16 @@
     }
 
     function switchTab(tabName) {
-      const fullAdminOnlyTabs = ["pov", "roster", "ranks", "sitecontrol"];
+      const fullAdminOnlyTabs = ["pov", "roster", "sitecontrol"];
       if (fullAdminOnlyTabs.includes(tabName) && !isAdminUser()) {
-        showToast("ACCESS DENIED: Director Admin clearance required.", "error");
+        showToast("ACCESS DENIED: Admin clearance required.", "error");
         return;
       }
-      if ((tabName === "cmd" || tabName === "activity") && !isAdminUser() && !isJuniorAdminUser()) {
+      if (tabName === "ranks" && !isAdminUser() && !isSeniorAdminUser()) {
+        showToast("ACCESS DENIED: Admin or Senior Admin clearance required.", "error");
+        return;
+      }
+      if ((tabName === "cmd" || tabName === "activity") && !isAdminUser() && !isJuniorAdminUser() && !isSeniorAdminUser()) {
         showToast("ACCESS DENIED: Admin or Junior Admin clearance required.", "error");
         return;
       }
@@ -4272,6 +4367,10 @@
           headerBadge.textContent = "DIRECTOR ADMIN";
           headerBadge.className = "px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 shadow-[0_0_10px_rgba(245,158,11,0.2)]";
           headerBadge.classList.remove("hidden");
+        } else if (isSeniorAdminUser(user)) {
+          headerBadge.textContent = "SENIOR ADMIN";
+          headerBadge.className = "px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-lime-400/20 text-lime-200 border border-lime-300/50 shadow-[0_0_10px_rgba(183,255,0,0.2)]";
+          headerBadge.classList.remove("hidden");
         } else if (juniorAdmin) {
           headerBadge.textContent = "JUNIOR ADMIN";
           headerBadge.className = "px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 shadow-[0_0_10px_rgba(76,198,236,0.2)]";
@@ -4292,8 +4391,11 @@
         if (admin) {
           rankingsSub.textContent = "● DIRECTOR CLEARANCE: Direct rank jumping & exact star allocation enabled.";
           rankingsSub.classList.remove("hidden");
+        } else if (isSeniorAdminUser(user)) {
+          rankingsSub.textContent = "● SENIOR ADMIN CLEARANCE: Directly promote or demote Junior Admins and standard operatives.";
+          rankingsSub.classList.remove("hidden");
         } else if (juniorAdmin) {
-          rankingsSub.textContent = "● JUNIOR ADMIN CLEARANCE: Promote & demote operatives strictly below your rank.";
+          rankingsSub.textContent = "● JUNIOR ADMIN CLEARANCE: Manage only lower-ranked standard operatives.";
           rankingsSub.classList.remove("hidden");
         } else {
           rankingsSub.classList.add("hidden");
@@ -4301,12 +4403,14 @@
       }
 
       const cmdTabBtn = document.getElementById("tabBtn-cmd");
-      if (cmdTabBtn) cmdTabBtn.classList.toggle("hidden", !(admin || juniorAdmin));
+      if (cmdTabBtn) cmdTabBtn.classList.toggle("hidden", !(admin || juniorAdmin || isSeniorAdminUser(user)));
 
-      ["pov", "roster", "ranks"].forEach(t => {
+      ["pov", "roster"].forEach(t => {
         const btn = document.getElementById(`tabBtn-${t}`);
         if (btn) btn.classList.toggle("hidden", !admin);
       });
+      const ranksTabBtn = document.getElementById("tabBtn-ranks");
+      if (ranksTabBtn) ranksTabBtn.classList.toggle("hidden", !(admin || isSeniorAdminUser(user)));
 
       const emergencyBtn = document.getElementById("tabBtn-emergency");
       if (emergencyBtn) emergencyBtn.classList.remove("hidden");
@@ -4314,7 +4418,7 @@
       if (!admin && ["pov", "roster", "ranks"].includes(activeTab)) {
         activeTab = "welcome";
       }
-      if (!admin && !juniorAdmin && (activeTab === "cmd" || activeTab === "activity")) {
+      if (!admin && !juniorAdmin && !isSeniorAdminUser(user) && (activeTab === "cmd" || activeTab === "activity")) {
         activeTab = "welcome";
       }
 
@@ -4361,7 +4465,7 @@
         }
       });
       applyTabVisibility();
-      if ((admin || juniorAdmin) && activeTab === "activity") renderActivityMonitor();
+      if ((admin || juniorAdmin || isSeniorAdminUser(user)) && activeTab === "activity") renderActivityMonitor();
     }
 
     // =========================================================
@@ -4480,7 +4584,7 @@
         const noticeKey = `${em.issuedAt || 0}:${em.reason || ""}`;
         if (window.__rziaLastEmergencyNotice !== noticeKey) {
           window.__rziaLastEmergencyNotice = noticeKey;
-          try { if ("Notification" in window && Notification.permission === "granted") new Notification("🚨 RZIA EMERGENCY", { body: em.reason || "Agency-wide emergency alert", requireInteraction: true }); } catch (e) {}
+          try { if ("Notification" in window && Notification.permission === "granted") new Notification("🚨 KGIA EMERGENCY", { body: em.reason || "Agency-wide emergency alert", requireInteraction: true }); } catch (e) {}
         }
       }
     }
@@ -4675,21 +4779,22 @@
       container.innerHTML = sortedUsers.map((u, idx) => {
         const r = getRankDetails(u.stars);
         const isSelf = actor && actor.id === u.id;
-        const canManage = u.id !== "admin_graham" && (admin || (juniorAdmin && canJuniorAdminManageTarget(u, actor)));
-        const maxAllowedRankForActor = admin ? ranksList.length : Math.max(1, actorRank - 1);
+        const seniorAdminActor = isSeniorAdminUser(actor);
+        const canManage = canChangeUserRank(actor, u);
+        const maxAllowedRankForActor = (admin || seniorAdminActor) ? ranksList.length : Math.max(1, actorRank - 1);
 
         const roleBadge = isAdminUser(u)
-          ? `<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 font-mono text-[10px] font-bold">DIRECTOR ADMIN</span>`
+          ? `<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 font-mono text-[10px] font-bold">ADMIN</span>`
+          : isSeniorAdminUser(u)
+          ? `<span class="px-2 py-0.5 rounded bg-lime-400/20 text-lime-200 border border-lime-300/50 font-mono text-[10px] font-bold">SENIOR ADMIN</span>`
           : isJuniorAdminUser(u)
           ? `<span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 font-mono text-[10px] font-bold">JUNIOR ADMIN</span>`
           : "";
 
         const rankOptions = ranksList
-          .filter((_, rIdx) => admin || (rIdx + 1) <= maxAllowedRankForActor)
-          .map((rk, rIdx) => {
-            const rkNum = rIdx + 1;
-            return `<option value="${rkNum}" ${rkNum === r.rankNumber ? "selected" : ""}>R${rkNum}: ${escapeHtml(rk.title)}</option>`;
-          })
+          .map((rk, rIdx) => ({ rk, rankNumber: rIdx + 1 }))
+          .filter(item => (admin && (!isAdminUser(u) && !isSeniorAdminUser(u) || isSelf)) || (seniorAdminActor && (isSelf || (!isAdminUser(u) && !isSeniorAdminUser(u)))) || (juniorAdmin && item.rankNumber <= maxAllowedRankForActor))
+          .map(({ rk, rankNumber }) => `<option value="${rankNumber}" ${rankNumber === r.rankNumber ? "selected" : ""}>R${rankNumber}: ${escapeHtml(rk.title)}</option>`)
           .join("");
 
         return `
@@ -4875,23 +4980,14 @@
         : `<div class="font-mono text-xs text-slate-500 py-3 text-center">${admin ? "No demotion requests." : "You haven't requested any demotions. Lowering a rank here sends a request to the Admins."}</div>`;
     }
 
-    // Returns true when the action was fully handled (request sent or refused) and the caller must stop.
+    // Rank-change authorization shared by all rank controls.
     async function handleJuniorRankChange(actor, target, proposedStars) {
-      if (isAdminUser(actor)) return false;
-      if (!isJuniorAdminUser(actor)) {
-        showToast("ACCESS DENIED: Cannot modify this operative's rank.", "error");
+      if (!canChangeUserRank(actor, target)) {
+        showToast("ACCESS DENIED: Your clearance does not permit changing this rank.", "error");
         return true;
       }
-      if (target.id === actor.id) {
-        showToast("You can't change your own rank.", "error");
-        return true;
-      }
-      if (proposedStars < (Number(target.stars) || 1)) {
+      if (isJuniorAdminUser(actor) && proposedStars < (Number(target.stars) || 1)) {
         await requestDemotion(actor, target, proposedStars);
-        return true;
-      }
-      if (!canJuniorAdminManageTarget(target, actor)) {
-        showToast("ACCESS DENIED: Junior Admins can only raise operatives ranked below them.", "error");
         return true;
       }
       return false;
@@ -4901,12 +4997,7 @@
       const actor = getCurrentUser();
       const target = (appState.users || []).find(u => u.id === userId);
       if (!actor || !target) return;
-      if (target.id === "admin_graham") {
-        showToast("PROTECTED: GrahamWong's rank can never be changed.", "error");
-        return;
-      }
-
-      const fullAdmin = isAdminUser(actor);
+      const fullAdmin = isAdminUser(actor) || isSeniorAdminUser(actor);
       if (await handleJuniorRankChange(actor, target, Math.max(1, (Number(target.stars) || 1) + Number(delta)))) return;
 
       const oldRank = getRankDetails(target.stars).rankNumber;
@@ -4932,11 +5023,7 @@
       const target = (appState.users || []).find(u => u.id === userId);
       if (!actor || !target) return;
 
-      if (target.id === "admin_graham") {
-        showToast("PROTECTED: GrahamWong's rank can never be changed.", "error");
-        return;
-      }
-      const fullAdmin = isAdminUser(actor);
+      const fullAdmin = isAdminUser(actor) || isSeniorAdminUser(actor);
       const input = document.getElementById(`exactStars-${userId}`);
       const rawVal = Number(input ? input.value : target.stars) || 1;
       if (await handleJuniorRankChange(actor, target, Math.max(1, rawVal))) return;
@@ -4962,12 +5049,7 @@
       const actor = getCurrentUser();
       const target = (appState.users || []).find(u => u.id === userId);
       if (!actor || !target) return;
-      if (target.id === "admin_graham") {
-        showToast("PROTECTED: GrahamWong's rank can never be changed.", "error");
-        return;
-      }
-
-      const fullAdmin = isAdminUser(actor);
+      const fullAdmin = isAdminUser(actor) || isSeniorAdminUser(actor);
       {
         const wanted = Math.max(1, Math.min(getRankList().length, Number(targetRankNumber) || 1));
         if (await handleJuniorRankChange(actor, target, (wanted - 1) * 5 + 1)) return;
@@ -5228,6 +5310,10 @@
       }
 
       const resList = document.getElementById("councilResolutionsList");
+      const councilTools = document.getElementById("councilClearTools");
+      if (councilTools) councilTools.innerHTML = canManageRes
+        ? `<button type="button" onclick="clearAllCouncilResolutions()" class="cc-btn cc-btn-ghost">🗑 Permanently clear all votes & resolutions</button>`
+        : "";
       if (resList) {
         if (resolutions.length === 0) {
           resList.innerHTML = `<div class="cc-empty">No legislative resolutions recorded yet.</div>`;
@@ -5282,6 +5368,7 @@
                     }
                   </div>
                   ${isOpen && canManageRes ? `<button type="button" onclick="closeResolution('${res.id}')" class="cc-btn cc-btn-ghost">Close Resolution</button>` : ""}
+                  ${canManageRes ? `<button type="button" onclick="deleteCouncilResolution('${res.id}')" class="cc-btn cc-btn-ghost">🗑 Delete permanently</button>` : ""}
                 </div>
               </div>`;
           }).join("");
@@ -5322,6 +5409,41 @@
       renderAll();
       await persistState(true, true);
       showToast(`Removed ${target.username} from ${roleName}.`, "info");
+    }
+
+    async function deleteCouncilResolution(resId) {
+      const user = getCurrentUser();
+      if (!isAdminUser(user) && !isSpeakerUser(user)) {
+        showToast("ACCESS DENIED: Speaker or Director Admin clearance required.", "error");
+        return;
+      }
+      const res = (appState.resolutions || []).find(r => r.id === resId);
+      if (!res) return;
+      if (typeof window.confirm === "function" && !window.confirm(`Permanently delete "${res.title}" and all recorded votes? This cannot be undone.`)) return;
+      appState.deletedResolutionIds = Array.from(new Set([...(appState.deletedResolutionIds || []), resId]));
+      appState.resolutions = (appState.resolutions || []).filter(r => r.id !== resId);
+      renderAll();
+      await persistState(true, true);
+      showToast("Resolution and votes permanently cleared.", "success");
+    }
+
+    async function clearAllCouncilResolutions() {
+      const user = getCurrentUser();
+      if (!isAdminUser(user) && !isSpeakerUser(user)) {
+        showToast("ACCESS DENIED: Speaker or Director Admin clearance required.", "error");
+        return;
+      }
+      const current = appState.resolutions || [];
+      if (!current.length) {
+        showToast("There are no council votes or resolutions to clear.", "info");
+        return;
+      }
+      if (typeof window.confirm === "function" && !window.confirm(`Permanently delete all ${current.length} council resolution(s) and every vote recorded on them? This cannot be undone.`)) return;
+      appState.deletedResolutionIds = Array.from(new Set([...(appState.deletedResolutionIds || []), ...current.map(r => r.id)]));
+      appState.resolutions = [];
+      renderAll();
+      await persistState(true, true);
+      showToast("All council resolutions and votes permanently cleared.", "success");
     }
 
     async function closeResolution(resId) {
@@ -5577,8 +5699,9 @@
         awarded = next - current;
         targetU.stars = next;
       }
-      // the approved submission is cleared completely
+      // the approved submission is cleared completely and tombstoned so cloud merges cannot restore it
       activityApprovedIds.add(mission.id);
+      appState.deletedAssignmentIds = Array.from(new Set([...(appState.deletedAssignmentIds || []), mission.id]));
       appState.assignments = (appState.assignments || []).filter(a => a.id !== mission.id);
       launchConfetti();
       renderAll();
@@ -5617,6 +5740,7 @@
         showToast("ACCESS DENIED.", "error");
         return;
       }
+      appState.deletedAssignmentIds = Array.from(new Set([...(appState.deletedAssignmentIds || []), assignId]));
       appState.assignments = (appState.assignments || []).filter(a => a.id !== assignId);
       renderAll();
       await persistState(true, true);
@@ -5637,6 +5761,7 @@
       const missions = new Set(targets.map(missionGroupKey)).size;
       if (typeof window.confirm === "function" && !window.confirm(`Clear ALL ${missions} mission(s) (${targets.length} agent assignment${targets.length === 1 ? "" : "s"})?\nPending submissions are discarded and no stars are awarded.`)) return;
       const ids = new Set(targets.map(a => a.id));
+      appState.deletedAssignmentIds = Array.from(new Set([...(appState.deletedAssignmentIds || []), ...ids]));
       appState.assignments = (appState.assignments || []).filter(a => !ids.has(a.id));
       renderAll();
       await persistState(true, true);
@@ -5672,6 +5797,7 @@
       }
       if (typeof window.confirm === "function" && !window.confirm(`Cancel "${members[0].title}" for all ${allowed.length} assigned agent(s)? This cannot be undone.`)) return;
       const ids = new Set(allowed.map(a => a.id));
+      appState.deletedAssignmentIds = Array.from(new Set([...(appState.deletedAssignmentIds || []), ...ids]));
       appState.assignments = (appState.assignments || []).filter(a => !ids.has(a.id));
       renderAll();
       await persistState(true, true);
@@ -5738,7 +5864,7 @@
             <p class="font-mono text-xs text-amber-300">${escapeHtml(r.symbol)} Rank ${r.rankNumber}: ${escapeHtml(r.title)} (${r.stars} ★)</p>
           </div>
           <div class="font-mono text-xs text-slate-300">
-            Clearance: <span class="text-cyan-300 font-bold">${isAdminUser(target) ? "DIRECTOR ADMIN" : isJuniorAdminUser(target) ? "JUNIOR ADMIN" : "STANDARD OPERATIVE"}</span>
+            Clearance: <span class="text-cyan-300 font-bold">${isAdminUser(target) ? "ADMIN" : isSeniorAdminUser(target) ? "SENIOR ADMIN" : isJuniorAdminUser(target) ? "JUNIOR ADMIN" : "STANDARD OPERATIVE"}</span>
           </div>
         </div>
         <div class="space-y-2">
@@ -5782,9 +5908,14 @@
         const fullAdmin = isAdminUser(u);
         const jrAdmin = isJuniorAdminUser(u);
         const isOwner = u.id === "admin_graham";
+        const actor = getCurrentUser();
+        const canEditTargetRank = canChangeUserRank(actor, u);
+        const seniorAdmin = isSeniorAdminUser(u);
 
         const roleTag = fullAdmin
-          ? `<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 font-mono text-[10px] font-bold">DIRECTOR</span>`
+          ? `<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 font-mono text-[10px] font-bold">ADMIN</span>`
+          : seniorAdmin
+          ? `<span class="px-2 py-0.5 rounded bg-lime-400/20 text-lime-200 border border-lime-300/50 font-mono text-[10px] font-bold">SENIOR ADMIN</span>`
           : jrAdmin
           ? `<span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 font-mono text-[10px] font-bold">JR. ADMIN</span>`
           : `<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 font-mono text-[10px]">AGENT</span>`;
@@ -5808,11 +5939,11 @@
             <td class="py-3 px-3 font-mono text-xs text-amber-300 font-bold">${r.stars} ★ (R${r.rankNumber})</td>
             <td class="py-3 px-3">
               ${
-                isOwner
-                  ? `<span class="px-2 py-1.5 rounded bg-amber-500/10 border border-amber-500/30 font-mono text-[11px] text-amber-300">🔒 RANK LOCKED</span>`
-                  : `<select onchange="jumpToRank('${u.id}', this.value)" class="rounded bg-slate-950 border border-slate-700 px-2 py-1.5 font-mono text-xs text-slate-200 max-w-[200px]">
+                canEditTargetRank
+                  ? `<select onchange="jumpToRank('${u.id}', this.value)" class="rounded bg-slate-950 border border-slate-700 px-2 py-1.5 font-mono text-xs text-slate-200 max-w-[200px]">
                 ${rankOptions}
               </select>`
+                  : `<span class="font-mono text-[11px] text-lime-200/70">Protected by clearance rules</span>`
               }
             </td>
             <td class="py-3 px-3 text-right">
@@ -5826,9 +5957,12 @@
                 }
                 ${
                   !fullAdmin
-                    ? `<button type="button" onclick="toggleJuniorAdmin('${u.id}')" class="px-2.5 py-1.5 rounded ${jrAdmin ? "bg-amber-500/20 text-amber-300 border border-amber-500/40" : "bg-cyan-500/15 text-cyan-300 border border-cyan-500/40"} font-mono text-[11px] cursor-pointer">
+                    ? `<button type="button" onclick="toggleSeniorAdmin('${u.id}')" class="px-2.5 py-1.5 rounded ${seniorAdmin ? "bg-lime-400/20 text-lime-100 border border-lime-300/50" : "bg-lime-400/10 text-lime-200 border border-lime-300/30"} font-mono text-[11px] cursor-pointer">
+                        ${seniorAdmin ? "Remove Senior Admin" : "Make Senior Admin"}
+                      </button>
+                      ${!seniorAdmin ? `<button type="button" onclick="toggleJuniorAdmin('${u.id}')" class="px-2.5 py-1.5 rounded ${jrAdmin ? "bg-amber-500/20 text-amber-300 border border-amber-500/40" : "bg-cyan-500/15 text-cyan-300 border border-cyan-500/40"} font-mono text-[11px] cursor-pointer">
                         ${jrAdmin ? "Demote Jr. Admin" : "Make Junior Admin"}
-                      </button>`
+                      </button>` : ""}`
                     : ""
                 }
                 <button type="button" onclick="updateAgentCredentials('${u.id}')" class="px-2.5 py-1.5 rounded bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 font-mono text-[11px] text-emerald-300 cursor-pointer">
@@ -5858,6 +5992,7 @@
       if (!target) return;
       target.isAdmin = !isAdminUser(target);
       target.isJuniorAdmin = false;
+      target.isSeniorAdmin = false;
       renderAll();
       await persistState(true, true);
       showToast(
@@ -5866,10 +6001,26 @@
       );
     }
 
-    async function toggleJuniorAdmin(userId) {
+    async function toggleSeniorAdmin(userId) {
       if (!requireAdminAccess()) return;
       const target = (appState.users || []).find(u => u.id === userId);
       if (!target || isAdminUser(target)) return;
+      target.isSeniorAdmin = !Boolean(target.isSeniorAdmin);
+      if (target.isSeniorAdmin) {
+        target.isAdmin = false;
+        target.isJuniorAdmin = false;
+      }
+      renderAll();
+      await persistState(true, true);
+      showToast(target.isSeniorAdmin
+        ? `${target.username} promoted to Senior Admin.`
+        : `${target.username} Senior Admin status revoked.`, "success");
+    }
+
+    async function toggleJuniorAdmin(userId) {
+      if (!requireAdminAccess()) return;
+      const target = (appState.users || []).find(u => u.id === userId);
+      if (!target || isAdminUser(target) || isSeniorAdminUser(target)) return;
       target.isJuniorAdmin = !Boolean(target.isJuniorAdmin);
       renderAll();
       await persistState(true, true);
@@ -5937,8 +6088,8 @@
           commsClearedAt: 0
         }, null, 6);
         html = html.replace(
-          /\/\* __RZIA_DEFAULT_STATE_START__ \*\/[\s\S]*?\/\* __RZIA_DEFAULT_STATE_END__ \*\//,
-          `/* __RZIA_DEFAULT_STATE_START__ */\n    const DEFAULT_STATE = ${cleanState};\n    /* __RZIA_DEFAULT_STATE_END__ */`
+          /\/\* __KGIA_DEFAULT_STATE_START__ \*\/[\s\S]*?\/\* __KGIA_DEFAULT_STATE_END__ \*\//,
+          `/* __KGIA_DEFAULT_STATE_START__ */\n    const DEFAULT_STATE = ${cleanState};\n    /* __KGIA_DEFAULT_STATE_END__ */`
         );
         let activeCfg = DEFAULT_FIREBASE_CONFIG;
         try {
@@ -5946,8 +6097,8 @@
           if (storedFb) activeCfg = JSON.parse(storedFb);
         } catch (e) {}
         html = html.replace(
-          /\/\* __RZIA_DEFAULT_FB_START__ \*\/[\s\S]*?\/\* __RZIA_DEFAULT_FB_END__ \*\//,
-          `/* __RZIA_DEFAULT_FB_START__ */\n    const DEFAULT_FIREBASE_CONFIG = ${JSON.stringify(activeCfg, null, 6)};\n    /* __RZIA_DEFAULT_FB_END__ */`
+          /\/\* __KGIA_DEFAULT_FB_START__ \*\/[\s\S]*?\/\* __KGIA_DEFAULT_FB_END__ \*\//,
+          `/* __KGIA_DEFAULT_FB_START__ */\n    const DEFAULT_FIREBASE_CONFIG = ${JSON.stringify(activeCfg, null, 6)};\n    /* __KGIA_DEFAULT_FB_END__ */`
         );
         const blob = new Blob([html], { type: "text/html;charset=utf-8" });
         const url = URL.createObjectURL(blob);
@@ -6180,7 +6331,7 @@
 
     async function resetRanksToDefault() {
       if (!requireAdminAccess()) return;
-      appState.ranks = sanitizeRanksArray(RZIA_RANKS);
+      appState.ranks = sanitizeRanksArray(KGIA_RANKS);
       appState.ranksUpdatedAt = Date.now();
       const maxCap = getMaxStars();
       (appState.users || []).forEach(u => {
@@ -6190,7 +6341,7 @@
       renderAll();
       await persistState(true, true);
       updateRanksSaveBadge("● RANKS VAULT & CLOUD SYNCED", false);
-      showToast("Restored default 30 RZIA rank tiers.", "info");
+      showToast("Restored default 30 KGIA rank tiers.", "info");
     }
 
     async function unmuteOperativeComms(userId) {
@@ -6319,9 +6470,9 @@
 
       if (isGlobal) {
         if (tagline) tagline.textContent = "ENCRYPTED AGENCY CHAT // AUTO-SAVED";
-        if (titleEl) titleEl.textContent = "RZIA Operative Chat";
+        if (titleEl) titleEl.textContent = "KGIA Operative Chat";
         if (clearBtn) clearBtn.classList.toggle("hidden", !admin);
-        if (msgInput) msgInput.placeholder = "Send message to RZIA Chat...";
+        if (msgInput) msgInput.placeholder = "Send message to KGIA Chat...";
       } else {
         if (tagline) tagline.textContent = "PRIVATE 1-ON-1 ENCRYPTED DIRECT MESSAGE";
         if (titleEl) titleEl.textContent = `Private Chat // ${dmPartner ? dmPartner.username : "Operative"}`;
@@ -6830,6 +6981,7 @@
             username,
             stars,
             isAdmin: false,
+            isSeniorAdmin: false,
             isJuniorAdmin: false,
             councilRoles: []
           };
@@ -6842,7 +6994,7 @@
           document.getElementById("newAgentStars").value = "1";
           renderAll();
           await persistState(true);
-          showToast(`Operative ${username} enrolled into RZIA.`, "success");
+          showToast(`Operative ${username} enrolled into KGIA.`, "success");
         });
       }
 
@@ -6942,15 +7094,13 @@
       startMissionCountdownTicker();
       startLockoutTicker();
 
-      // Connect Firebase Cloud Firestore automatically
-      let activeFbCfg = DEFAULT_FIREBASE_CONFIG;
-      try {
-        const storedFb = safeStorageGet(localStorage, FB_CONFIG_KEY);
-        if (storedFb) activeFbCfg = JSON.parse(storedFb);
-      } catch (e) {}
+      // Connect every device to the same configured Firebase project.
+      // Do not allow a browser-specific localStorage value to override it.
+      const activeFbCfg = DEFAULT_FIREBASE_CONFIG;
       if (activeFbCfg && activeFbCfg.apiKey && activeFbCfg.projectId) {
         initFirebaseSync(activeFbCfg, false);
       } else {
+        console.error("Firebase configuration is missing.");
         markSiteClosureSyncReady();
       }
 
@@ -7030,46 +7180,6 @@
     }
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setupButtonFx);
     else setupButtonFx();
-      window.showLoginScreen = showLoginScreen;
-window.showLandingScreen = showLandingScreen;
-window.returnFromClosedNotice = returnFromClosedNotice;
-window.toggleLoginPassVisibility = toggleLoginPassVisibility;
-window.resetSessionTimer = resetSessionTimer;
-window.openCodexModal = openCodexModal;
-window.openFirebaseModal = openFirebaseModal;
-window.logout = logout;
-window.switchTab = switchTab;
-window.clearAgencyEmergency = clearAgencyEmergency;
-window.toggleWelcomeEditor = toggleWelcomeEditor;
-window.handleLogoFileUpload = handleLogoFileUpload;
-window.resetDefaultLogo = resetDefaultLogo;
-window.saveWelcomeChanges = saveWelcomeChanges;
-window.clearAllDemotionRequests = clearAllDemotionRequests;
-window.clearMissionTargets = clearMissionTargets;
-window.selectAllMissionTargets = selectAllMissionTargets;
-window.setMissionDurationPreset = setMissionDurationPreset;
-window.renderPovMonitor = renderPovMonitor;
-window.exportBakedPortalHtml = exportBakedPortalHtml;
-window.clearActivityMonitor = clearActivityMonitor;
-window.exportActivityCsv = exportActivityCsv;
-window.showMoreActivity = showMoreActivity;
-window.saveAllRankAndNameChanges = saveAllRankAndNameChanges;
-window.resetRanksToDefault = resetRanksToDefault;
-window.syncEmergencyCategoryPreset = syncEmergencyCategoryPreset;
-window.triggerAgencyEmergency = triggerAgencyEmergency;
-window.closeWebsiteForMaintenance = closeWebsiteForMaintenance;
-window.reopenWebsite = reopenWebsite;
-window.saveSiteClosureMessage = saveSiteClosureMessage;
-window.toggleChatPopout = toggleChatPopout;
-window.clearCommsHistory = clearCommsHistory;
-window.toggleChatPopoutExpand = toggleChatPopoutExpand;
-window.selectCommsTarget = selectCommsTarget;
-window.muteOperativeComms = muteOperativeComms;
-window.disconnectFirebase = disconnectFirebase;
-window.closeFirebaseModal = closeFirebaseModal;
-window.forceCloudSync = forceCloudSync;
-window.saveFirebaseConfig = saveFirebaseConfig;
-    })();
   </script>
 </body>
 </html>
