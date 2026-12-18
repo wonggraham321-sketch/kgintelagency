@@ -1676,7 +1676,7 @@
         <div class="glass-panel rounded-2xl p-6 border border-amber-500/30">
           <span class="font-mono text-xs uppercase tracking-widest text-amber-300">DIRECTOR ADMIN ONLY</span>
           <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Website Access Control</h2>
-          <p class="font-mono text-xs text-slate-400 mt-2">Temporarily close the sign-in portal and display your announcement to anyone attempting to log in. Existing signed-in sessions are not forcibly disconnected.</p>
+          <p class="font-mono text-xs text-slate-400 mt-2">Close the website for non-admin users. Anyone already signed in will be redirected to this closure message automatically when the live update reaches their browser.</p>
         </div>
         <div class="glass-panel rounded-2xl p-6 border border-cyan-500/25 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
@@ -1788,7 +1788,7 @@
         <!-- Admin Chat Moderation Bar -->
         <div id="commsAdminModBar" class="hidden px-3.5 py-2 bg-amber-950/25 border-b border-amber-500/30 space-y-1.5">
           <div class="flex flex-wrap items-center justify-between gap-1.5">
-            <span class="font-mono text-[10px] font-bold text-amber-300">ADMIN CHAT MUTE:</span>
+            <span class="font-mono text-[10px] font-bold text-amber-300">ADMIN CHAT CONTROLS:</span>
             <div class="flex items-center gap-1.5">
               <select id="commsMuteTargetSelect" class="rounded bg-slate-950 border border-slate-700 px-2 py-1 font-mono text-[11px] text-white focus:outline-none max-w-[115px]"></select>
               <input type="number" id="commsMuteMinutesInput" min="1" max="1440" value="5" class="w-12 rounded bg-slate-950 border border-slate-700 px-1.5 py-1 font-mono text-[11px] text-amber-300 text-center focus:outline-none" />
@@ -2092,6 +2092,7 @@
       "demotionRequests": [],
       "messages": [],
       "directMessages": [],
+      "directMessagesClearedAt": 0,
       "deletedMessageIds": [],
       "commsBlocks": {},
       "commsClearedAt": 0,
@@ -2209,21 +2210,23 @@
       let clearedAt = 0;
       let messages = [];
       let directMessages = [];
+      let directMessagesClearedAt = 0;
       let deletedMessageIds = [];
       let commsBlocks = {};
       sources.forEach(src => {
         if (!src) return;
         clearedAt = Math.max(clearedAt, Number(src.commsClearedAt) || 0);
+        directMessagesClearedAt = Math.max(directMessagesClearedAt, Number(src.directMessagesClearedAt) || 0);
         if (Array.isArray(src.deletedMessageIds)) {
           deletedMessageIds = Array.from(new Set([...deletedMessageIds, ...src.deletedMessageIds])).slice(-500);
         }
         messages = mergeMessageLists(src.messages, messages, clearedAt, MAX_COMMS_MESSAGES, deletedMessageIds);
-        directMessages = mergeMessageLists(src.directMessages, directMessages, 0, MAX_DIRECT_MESSAGES, deletedMessageIds);
+        directMessages = mergeMessageLists(src.directMessages, directMessages, directMessagesClearedAt, MAX_DIRECT_MESSAGES, deletedMessageIds);
         if (src.commsBlocks && typeof src.commsBlocks === "object") {
           commsBlocks = { ...commsBlocks, ...src.commsBlocks };
         }
       });
-      return { messages, directMessages, deletedMessageIds, commsBlocks, commsClearedAt: clearedAt };
+      return { messages, directMessages, directMessagesClearedAt, deletedMessageIds, commsBlocks, commsClearedAt: clearedAt };
     }
 
     function readRanksBackupVault() {
@@ -2501,6 +2504,11 @@
         deletedMessageIds
       );
 
+      const directMessagesClearedAt = Math.max(
+        Number(raw.directMessagesClearedAt) || 0,
+        vaultFallback ? (Number(vaultFallback.directMessagesClearedAt) || 0) : 0,
+        commsVault ? (Number(commsVault.directMessagesClearedAt) || 0) : 0
+      );
       const mergedDirectMessages = mergeMessageLists(
         raw.directMessages || [],
         isCloudAuthoritative
@@ -2509,7 +2517,7 @@
               ...(vaultFallback && Array.isArray(vaultFallback.directMessages) ? vaultFallback.directMessages : []),
               ...(commsVault && Array.isArray(commsVault.directMessages) ? commsVault.directMessages : [])
             ],
-        0,
+        directMessagesClearedAt,
         MAX_DIRECT_MESSAGES,
         deletedMessageIds
       );
@@ -2583,6 +2591,7 @@
         demotionRequests: (Array.isArray(raw.demotionRequests) ? raw.demotionRequests : []).filter(r => r && /^[A-Za-z0-9_.:-]{1,80}$/.test(String(r.id))).slice(-100),
         messages: mergedMessages,
         directMessages: mergedDirectMessages,
+        directMessagesClearedAt,
         deletedMessageIds,
         commsBlocks: mergedBlocks,
         commsClearedAt: clearedAt,
@@ -2631,6 +2640,7 @@
       safeStorageSet(localStorage, COMMS_VAULT_KEY, JSON.stringify({
         messages: stateObj.messages || [],
         directMessages: stateObj.directMessages || [],
+        directMessagesClearedAt: Number(stateObj.directMessagesClearedAt) || 0,
         deletedMessageIds: stateObj.deletedMessageIds || [],
         commsBlocks: stateObj.commsBlocks || {},
         commsClearedAt: stateObj.commsClearedAt || 0
@@ -3285,8 +3295,10 @@
       const clearedAt = Math.max(Number(cloud.commsClearedAt) || 0, Number(local.commsClearedAt) || 0);
       out.deletedMessageIds = deleted;
       out.commsClearedAt = clearedAt;
+      const directMessagesClearedAt = Math.max(Number(cloud.directMessagesClearedAt) || 0, Number(local.directMessagesClearedAt) || 0);
+      out.directMessagesClearedAt = directMessagesClearedAt;
       out.messages = mergeMessageLists(local.messages || [], cloud.messages || [], clearedAt, MAX_COMMS_MESSAGES, deleted);
-      out.directMessages = mergeMessageLists(local.directMessages || [], cloud.directMessages || [], 0, MAX_DIRECT_MESSAGES, deleted);
+      out.directMessages = mergeMessageLists(local.directMessages || [], cloud.directMessages || [], directMessagesClearedAt, MAX_DIRECT_MESSAGES, deleted);
 
       const delUsers = new Set([...(cloud.deletedUserIds || []), ...(local.deletedUserIds || [])]);
       out.deletedUserIds = Array.from(delUsers);
@@ -3465,6 +3477,13 @@
       syncAllSyncStorageLayers(appState);
     });
 
+    window.addEventListener("focus", () => {
+      enforceWebsiteClosureForActiveSession();
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) enforceWebsiteClosureForActiveSession();
+    });
+
     // Hydrate from IndexedDB & CacheStorage asynchronously on startup
     (async function hydrateFromAsyncVaults() {
       if (isCloudConnected()) return;
@@ -3539,7 +3558,7 @@
     async function enforceWebsiteClosureForActiveSession() {
       if (closureEnforcementInProgress || !appState.siteClosure || !appState.siteClosure.closed) return;
       const user = getCurrentUser();
-      if (!user || isAdminUser(user)) return;
+      if (!user || isAdminUser(user) || isSeniorAdminUser(user)) return;
       closureEnforcementInProgress = true;
       closureBlockedUser = user;
       logActivity("AUTH", "SESSION_BLOCKED_BY_SITE_CLOSURE", `${user.username}'s active session was stopped because the Director Admin closed the website`, { actorId: user.id, actorName: user.username, targetId: appState.siteClosure.closedById || "", targetName: appState.siteClosure.closedByName || "Director Admin" });
@@ -3686,7 +3705,7 @@
           setTimeout(() => {
             isLoggingInSequence = false;
             currentUserId = matchedUser.id;
-            if (appState.siteClosure && appState.siteClosure.closed && !isAdminUser(matchedUser)) {
+            if (appState.siteClosure && appState.siteClosure.closed && !isAdminUser(matchedUser) && !isSeniorAdminUser(matchedUser)) {
               closureBlockedUser = matchedUser;
               currentUserId = null;
               logActivity("AUTH", "LOGIN_BLOCKED_BY_SITE_CLOSURE", `${matchedUser.username} entered valid credentials but was stopped because the website is closed`, { actorId: matchedUser.id, actorName: matchedUser.username, targetId: appState.siteClosure.closedById || "", targetName: appState.siteClosure.closedByName || "Director Admin" });
@@ -6618,35 +6637,40 @@
     async function deleteCommsMessage(msgId, isDm = false) {
       const user = getCurrentUser();
       if (!user || !msgId) return;
-      const admin = isAdminUser(user);
       const targetList = isDm ? (appState.directMessages || []) : (appState.messages || []);
       const targetMsg = targetList.find(m => m.id === msgId);
       if (!targetMsg) return;
-      if (!admin && targetMsg.senderId !== user.id) {
-        showToast("ACCESS DENIED: You can only delete your own messages.", "error");
-        return;
-      }
-
-      if (!Array.isArray(appState.deletedMessageIds)) appState.deletedMessageIds = [];
-      if (!appState.deletedMessageIds.includes(msgId)) {
-        appState.deletedMessageIds.push(msgId);
-        if (appState.deletedMessageIds.length > 500) {
-          appState.deletedMessageIds = appState.deletedMessageIds.slice(-500);
-        }
-      }
 
       if (isDm) {
-        appState.directMessages = (appState.directMessages || []).filter(m => m.id !== msgId);
+        // A private DM deletion affects only this user's local view.
+        const key = `kgia_dm_hidden_${user.id}`;
+        let hiddenIds = [];
+        try { hiddenIds = JSON.parse(safeStorageGet(localStorage, key) || "[]"); } catch (_) {}
+        if (!Array.isArray(hiddenIds)) hiddenIds = [];
+        if (!hiddenIds.includes(msgId)) hiddenIds.push(msgId);
+        safeStorageSet(localStorage, key, JSON.stringify(hiddenIds.slice(-2000)));
       } else {
+        const admin = isAdminUser(user);
+        if (!admin && targetMsg.senderId !== user.id) {
+          showToast("ACCESS DENIED: You can only delete your own messages.", "error");
+          return;
+        }
+        if (!Array.isArray(appState.deletedMessageIds)) appState.deletedMessageIds = [];
+        if (!appState.deletedMessageIds.includes(msgId)) {
+          appState.deletedMessageIds.push(msgId);
+          if (appState.deletedMessageIds.length > 500) {
+            appState.deletedMessageIds = appState.deletedMessageIds.slice(-500);
+          }
+        }
         appState.messages = (appState.messages || []).filter(m => m.id !== msgId);
+        syncAllSyncStorageLayers(appState);
+        await persistState(true, true);
       }
 
-      syncAllSyncStorageLayers(appState);
       lastCommsRenderSig = "";
       renderComms();
       updateTabNotificationDots();
-      showToast("Message deleted.", "info");
-      await persistState(true, true);
+      showToast(isDm ? "Private message hidden from your view only." : "Message deleted.", "info");
     }
 
     async function clearCommsHistory() {
@@ -6663,6 +6687,7 @@
       await persistState(true, true);
       showToast("Global Chat log purged.", "info");
     }
+
 
     function renderComms() {
       const user = getCurrentUser();
@@ -6784,12 +6809,18 @@
       if (sendBtn) sendBtn.disabled = isMuted;
 
       // Render Messages Feed
+      let hiddenDmIds = [];
+      if (!isGlobal) {
+        try { hiddenDmIds = JSON.parse(safeStorageGet(localStorage, `kgia_dm_hidden_${user.id}`) || "[]"); } catch (_) {}
+        if (!Array.isArray(hiddenDmIds)) hiddenDmIds = [];
+      }
       const visibleMsgs = isGlobal
         ? (appState.messages || [])
         : (appState.directMessages || []).filter(
             m =>
-              (m.senderId === user.id && m.recipientId === activeCommsTarget) ||
-              (m.senderId === activeCommsTarget && m.recipientId === user.id)
+              !hiddenDmIds.includes(m.id) &&
+              ((m.senderId === user.id && m.recipientId === activeCommsTarget) ||
+              (m.senderId === activeCommsTarget && m.recipientId === user.id))
           );
 
       const countBadge = document.getElementById("commsCountBadge");
@@ -6834,8 +6865,8 @@
                 <div class="flex items-center gap-2">
                   <span class="font-mono text-[10px] text-slate-500">${timeStr}</span>
                   ${
-                    admin || isMine
-                      ? `<button type="button" onclick="event.stopPropagation(); deleteCommsMessage('${escapeHtml(m.id)}', ${!isGlobal})" title="Delete Message" class="px-1.5 py-0.5 rounded hover:bg-red-500/20 font-mono text-[10px] text-red-400 hover:text-red-300 cursor-pointer">✕</button>`
+                    (!isGlobal || admin || isMine)
+                      ? `<button type="button" onclick="event.stopPropagation(); deleteCommsMessage('${escapeHtml(m.id)}', ${!isGlobal})" title="${isGlobal ? "Delete Message" : "Hide from my DMs"}" class="px-1.5 py-0.5 rounded hover:bg-red-500/20 font-mono text-[10px] text-red-400 hover:text-red-300 cursor-pointer">✕</button>`
                       : ""
                   }
                 </div>
