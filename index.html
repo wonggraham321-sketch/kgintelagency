@@ -1676,7 +1676,7 @@
         <div class="glass-panel rounded-2xl p-6 border border-amber-500/30">
           <span class="font-mono text-xs uppercase tracking-widest text-amber-300">DIRECTOR ADMIN ONLY</span>
           <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Website Access Control</h2>
-          <p class="font-mono text-xs text-slate-400 mt-2">Close the website for non-admin users. Anyone already signed in will be redirected to this closure message automatically when the live update reaches their browser.</p>
+          <p class="font-mono text-xs text-slate-400 mt-2">Closing the website immediately redirects every signed-in user except regular Admins to the closure message and reopening-request page.</p>
         </div>
         <div class="glass-panel rounded-2xl p-6 border border-cyan-500/25 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
@@ -3575,10 +3575,10 @@
     async function enforceWebsiteClosureForActiveSession() {
       if (closureEnforcementInProgress || !appState.siteClosure || !appState.siteClosure.closed) return;
       const user = getCurrentUser();
-      if (!user || isAdminUser(user) || isSeniorAdminUser(user)) return;
+      if (!user || isAdminUser(user)) return;
       closureEnforcementInProgress = true;
       closureBlockedUser = user;
-      logActivity("AUTH", "SESSION_BLOCKED_BY_SITE_CLOSURE", `${user.username}'s active session was stopped because the Director Admin closed the website`, { actorId: user.id, actorName: user.username, targetId: appState.siteClosure.closedById || "", targetName: appState.siteClosure.closedByName || "Director Admin" });
+      logActivity("AUTH", "SESSION_BLOCKED_BY_SITE_CLOSURE", `${user.username}'s active session was immediately redirected because the Director Admin closed the website`, { actorId: user.id, actorName: user.username, targetId: appState.siteClosure.closedById || "", targetName: appState.siteClosure.closedByName || "Director Admin" });
       currentUserId = null;
       document.getElementById("portalShell")?.classList.add("hidden");
       document.getElementById("loginLoadingScreen")?.classList.add("hidden");
@@ -3722,7 +3722,7 @@
           setTimeout(() => {
             isLoggingInSequence = false;
             currentUserId = matchedUser.id;
-            if (appState.siteClosure && appState.siteClosure.closed && !isAdminUser(matchedUser) && !isSeniorAdminUser(matchedUser)) {
+            if (appState.siteClosure && appState.siteClosure.closed && !isAdminUser(matchedUser)) {
               closureBlockedUser = matchedUser;
               currentUserId = null;
               logActivity("AUTH", "LOGIN_BLOCKED_BY_SITE_CLOSURE", `${matchedUser.username} entered valid credentials but was stopped because the website is closed`, { actorId: matchedUser.id, actorName: matchedUser.username, targetId: appState.siteClosure.closedById || "", targetName: appState.siteClosure.closedByName || "Director Admin" });
@@ -4536,7 +4536,7 @@
       if (!saved) { appState.siteClosure = previousClosure; syncAllSyncStorageLayers(appState); showToast("Firebase rejected the closure update. Check Firestore Rules; the website was not confirmed closed globally.", "error"); return; }
       renderSiteControlPanel();
       await enforceWebsiteClosureForActiveSession();
-      showToast("Website closed in Firebase. Connected non-admin sessions will be stopped.", "success");
+      showToast("Website closed. All connected sessions except regular Admins are being redirected now.", "success");
     }
 
     async function reopenWebsite() {
@@ -7059,12 +7059,12 @@
               rememberCloudIds(appState);
               syncAllSyncStorageLayers(appState);
               renderLogos();
+              await enforceWebsiteClosureForActiveSession();
               if (getCurrentUser()) {
                 lastCommsRenderSig = "";
                 renderAll();
                 if (activeTab === "sitecontrol" && isAdminUser()) renderSiteControlPanel();
               }
-              await enforceWebsiteClosureForActiveSession();
               if ((cloudMissingRanks || localRanksNewer) && (Number(appState.ranksUpdatedAt) || 0) > 0) {
                 await pushStateToFirestore();
               }
