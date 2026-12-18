@@ -830,6 +830,17 @@
     .cc-vote-person-aye { color:#a7f3d0; border:1px solid rgba(52,211,153,.45); background:rgba(16,185,129,.16); }
     .cc-vote-person-nay { color:#fecaca; border:1px solid rgba(248,113,113,.45); background:rgba(239,68,68,.16); }
     .cc-vote-person-wait { color:#fde68a; border:1px solid rgba(251,191,36,.35); background:rgba(245,158,11,.12); }
+
+    /* Public landing-page hero and clear scroll invitation */
+    #landingScreen .public-hero { min-height:clamp(390px,58vh,620px); display:flex; flex-direction:column; justify-content:center; align-items:center; gap:24px; padding:30px 0 12px; }
+    #landingScreen .public-hero-title { font-size:clamp(3.7rem,9vw,7.5rem)!important; line-height:.98; letter-spacing:.045em; text-wrap:balance; }
+    #landingScreen .public-scroll-cue { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; margin:-4px auto 8px; padding:13px 26px 10px; width:max-content; max-width:100%; border:1px solid rgba(56,189,248,.42); border-radius:16px; background:linear-gradient(180deg,rgba(8,47,73,.58),rgba(15,23,42,.22)); box-shadow:0 0 24px rgba(14,165,233,.12); color:#bae6fd; text-align:center; }
+    #landingScreen .public-scroll-label { font:900 13px/1.3 'JetBrains Mono',monospace; letter-spacing:.2em; }
+    #landingScreen .public-scroll-subtext { color:#94a3b8; font:700 9px/1.3 'JetBrains Mono',monospace; letter-spacing:.2em; }
+    #landingScreen .public-scroll-line { display:block; width:2px; height:22px; background:linear-gradient(#38bdf8,rgba(56,189,248,.12)); }
+    #landingScreen .public-scroll-arrow { color:#67e8f9; font-size:38px; font-weight:900; line-height:.75; animation:publicScrollBounce 1.35s ease-in-out infinite; }
+    @keyframes publicScrollBounce { 0%,100% { transform:translateY(-3px); opacity:.65; } 50% { transform:translateY(5px); opacity:1; } }
+    @media(max-width:600px) { #landingScreen .public-hero { min-height:clamp(350px,55vh,500px); gap:19px; } #landingScreen .public-hero-title { font-size:clamp(3.1rem,13vw,5rem)!important; } #landingScreen .public-scroll-label { font-size:11px; letter-spacing:.13em; } }
 </style>
 
 </head>
@@ -866,17 +877,24 @@
     </header>
 
     <main class="max-w-5xl mx-auto px-4 py-12 space-y-12 flex-1">
-      <div class="text-center space-y-4">
+      <div class="public-hero text-center space-y-6">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 font-mono text-xs uppercase tracking-widest shadow-[0_0_15px_rgba(76,198,236,0.15)]">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
           CLASSIFIED GOVERNMENT INTELLIGENCE NETWORK
         </div>
-        <h2 class="font-display text-4xl sm:text-6xl font-bold tracking-wider title-gradient drop-shadow-[0_0_24px_rgba(127,220,245,0.25)]">
+        <h2 class="public-hero-title font-display text-6xl sm:text-7xl lg:text-8xl font-bold tracking-wider title-gradient drop-shadow-[0_0_30px_rgba(127,220,245,0.35)]">
           DO NOT DEFY US
         </h2>
         <p class="font-mono text-sm text-slate-400 max-w-2xl mx-auto">
           KGIA COMMAND IS FINAL. Respect the chain of command, follow authorised directives, and uphold the agency code. Disobedience will not be tolerated.
         </p>
+      </div>
+
+      <div class="public-scroll-cue" aria-label="Scroll down to explore more of the public page">
+        <span class="public-scroll-line"></span>
+        <span class="public-scroll-label">SCROLL DOWN TO EXPLORE</span>
+        <span class="public-scroll-arrow" aria-hidden="true">⌄</span>
+        <span class="public-scroll-subtext">MORE INFORMATION BELOW</span>
       </div>
 
       <div class="glass-panel hud-card-hover rounded-2xl p-8 space-y-6 border-l-4 border-l-cyan-400">
