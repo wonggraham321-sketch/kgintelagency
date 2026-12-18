@@ -1968,11 +1968,39 @@
       return sanitizeRanksArray(KGIA_RANKS);
     }
 
-    function getMaxStars() {
-      return getRankList().length * 5;
+    // Rank progression is expandable: the 40 original tiers are the starting
+    // hierarchy, not a maximum. Additional tiers are generated automatically
+    // whenever an operative's star total goes beyond the current final tier.
+    function ensureRankCapacityForStars(starsInput) {
+      const requiredStars = Math.max(1, Math.floor(Number(starsInput) || 1));
+      const requiredRanks = Math.ceil(requiredStars / 5);
+      const ranks = getRankList();
+      if (requiredRanks <= ranks.length) return ranks;
+
+      // A defensive numeric ceiling prevents malformed input from creating
+      // an impractically large document while leaving progression effectively uncapped.
+      const targetRanks = Math.min(requiredRanks, 100000);
+      while (ranks.length < targetRanks) {
+        const nextRank = ranks.length + 1;
+        ranks.push({
+          rank: nextRank,
+          division: "IX. Extended Command",
+          symbol: "★",
+          title: `Extended Rank ${nextRank}`
+        });
+      }
+      appState.ranks = ranks;
+      appState.ranksUpdatedAt = Date.now();
+      if (typeof persistState === "function") persistState(false, false);
+      return ranks;
     }
 
-    // 7 Specialized High Council Ministerial Seats
+    function getMaxStars() {
+      // No fixed star/rank ceiling; ranks expand as progression requires.
+      return Number.MAX_SAFE_INTEGER;
+    }
+
+    // 10 Specialized High Council Ministerial Seats
     const COUNCIL_ROLES_META = [
       "KGIA Director of Military Integrity and Strategy",
       "KGIA Director of Undercover Intelligence",
@@ -1980,7 +2008,10 @@
       "KGIA Director of Homeland Security",
       "KGIA Director of International Threats and Foreign Affairs",
       "KGIA Chapter President of Kurtis Country",
-      "KGIA Speaker of the Council"
+      "KGIA Speaker of the Council",
+      "KGIA Director of Cybersecurity",
+      "KGIA Director of Intelligence Analysis",
+      "KGIA Director of Operations"
     ];
 
     // Mission Urgency Priority Order
@@ -2945,9 +2976,9 @@
     }
 
     function getRankDetails(starsInput) {
-      const ranksList = getRankList();
-      const maxStars = ranksList.length * 5;
-      const stars = Math.max(1, Math.min(maxStars, Number(starsInput) || 1));
+      const requestedStars = Math.max(1, Math.floor(Number(starsInput) || 1));
+      const ranksList = ensureRankCapacityForStars(requestedStars);
+      const stars = requestedStars;
       const rankIndex = Math.min(ranksList.length - 1, Math.floor((stars - 1) / 5));
       const rankMeta = ranksList[rankIndex];
       const rankNumber = rankIndex + 1;
@@ -4583,7 +4614,7 @@
       const rankingsTierSub = document.getElementById("rankingsTierSubtitle");
       if (rankingsTierSub) rankingsTierSub.textContent = `5 STARS PER RANK // ${totalRanksCount}-TIER HIERARCHY`;
       const newStarsLbl = document.getElementById("newAgentStarsLabel");
-      if (newStarsLbl) newStarsLbl.textContent = `Starting Stars (1-${maxStarsCap})`;
+      if (newStarsLbl) newStarsLbl.textContent = `Starting Stars (No Rank Cap)`;
       const newStarsInp = document.getElementById("newAgentStars");
       if (newStarsInp) newStarsInp.max = String(maxStarsCap);
 
@@ -6364,7 +6395,7 @@
 
       if (createHeading) createHeading.textContent = `Create New Rank (Rank ${ranksList.length + 1})`;
       if (editHeading) editHeading.textContent = `Edit Existing Ranks (${ranksList.length} Tiers)`;
-      if (capBadge) capBadge.textContent = `Max Cap: ${ranksList.length * 5} ★`;
+      if (capBadge) capBadge.textContent = `No Rank Cap • ${ranksList.length} Tiers Created`;
 
       const nameList = document.getElementById("adminNameEditorList");
       if (nameList) {
