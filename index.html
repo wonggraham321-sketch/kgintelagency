@@ -635,7 +635,31 @@
     .cc-panel-head h3 { margin: 0; font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: .08em; text-transform: uppercase; color: #fff; }
     .cc-meta { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .1em; color: #c9ecf3; }
 
-    .cc-seat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+    .cc-seat-grid { display: block; }
+    .cc-seating-caption { color: #e8ca7c; text-align: center; font: 700 10px 'JetBrains Mono',monospace; letter-spacing: .22em; text-transform: uppercase; }
+    .cc-seating-row.cc-seating-top .cc-seat:nth-child(2), .cc-seating-row.cc-seating-top .cc-seat:nth-child(3), .cc-seating-row.cc-seating-top .cc-seat:nth-child(4) { border-color: rgba(255,211,91,.9); box-shadow: 0 0 0 1px rgba(255,211,91,.16),0 8px 24px rgba(194,143,35,.18); }
+    .cc-seating-row.cc-seating-top .cc-seat:nth-child(3) { transform: translateY(-7px); background: linear-gradient(145deg,rgba(137,98,23,.62),rgba(37,47,23,.94)); }
+    .cc-seating-row.cc-seating-top .cc-seat:nth-child(2), .cc-seating-row.cc-seating-top .cc-seat:nth-child(4) { transform: translateY(3px); }
+    .cc-holder-name.gold-plaque.gold-name { background: linear-gradient(115deg,#fff4bf 0%,#f6d66e 22%,#dba82e 52%,#ffeb9a 76%,#bd861b 100%) !important; border: 1px solid #ffe7a0 !important; color: #241800 !important; text-shadow: 0 1px 0 rgba(255,255,255,.75),0 0 1px rgba(40,24,0,.45) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.95),inset 0 -2px 0 rgba(119,75,8,.24),0 3px 10px rgba(0,0,0,.4) !important; }
+    .cc-holder-name.gold-plaque.gold-name .plaque-title { color: #241800 !important; font-weight: 900 !important; font-size: 13px !important; letter-spacing: .025em; line-height: 1.25; opacity: 1 !important; text-shadow: 0 1px 0 rgba(255,255,255,.7) !important; }
+    .cc-seating-chart { position: relative; display: flex; flex-direction: column; gap: 18px; padding: 18px; border: 1px solid rgba(215,170,65,.4); border-radius: 18px; background: radial-gradient(ellipse at center,rgba(180,132,34,.10),transparent 65%),linear-gradient(145deg,rgba(14,24,13,.82),rgba(24,35,16,.92)); box-shadow: inset 0 1px 0 rgba(255,255,255,.05),0 16px 34px rgba(0,0,0,.22); }
+    .cc-seating-row { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 12px; align-items: stretch; }
+    .cc-table-center { min-height: 84px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border: 1px solid rgba(224,181,75,.65); border-radius: 16px; background: linear-gradient(135deg,rgba(107,75,17,.68),rgba(39,35,18,.92) 48%,rgba(110,78,20,.62)); box-shadow: inset 0 1px 0 rgba(255,236,173,.2),0 0 28px rgba(214,165,55,.12); color: #ffe6a0; letter-spacing: .18em; text-align: center; }
+    .cc-table-center strong { font: 700 21px 'Rajdhani',sans-serif; letter-spacing: .22em; }
+    .cc-table-center small { color: #d6bd7b; font: 10px 'JetBrains Mono',monospace; letter-spacing: .16em; }
+    .cc-table-emblem { display: grid; place-items: center; width: 27px; height: 27px; border: 1px solid #e7c66d; border-radius: 8px; color: #fff0b7; font: 700 9px 'JetBrains Mono',monospace; letter-spacing: 0; }
+    .cc-seat { position: relative; display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 13px; border-radius: 12px; border: 1px solid rgba(200, 240, 250, .22); background: rgba(26, 84, 108, .5); }
+    .cc-seat.is-filled { border-color: rgba(224,181,75,.7); background: linear-gradient(145deg,rgba(90,68,24,.34),rgba(28,48,26,.76)); box-shadow: inset 0 1px 0 rgba(255,226,151,.12),0 7px 18px rgba(0,0,0,.18); }
+    .cc-seat.is-vacant { border-style: dashed; border-color: rgba(214,180,105,.42); background: repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 6px,transparent 6px 12px),rgba(26,35,20,.65); }
+    .cc-seat-no { color: #392700; background: linear-gradient(135deg,#fff4c4,#e8bd52 48%,#a97818); box-shadow: 0 2px 8px rgba(0,0,0,.24); }
+    .cc-seat-role { color: #f8e8bd; font-size: 13px; }
+    .cc-holder.cc-gold-holder { display: flex; flex-wrap: wrap; width: 100%; gap: 6px; padding: 5px; border-radius: 10px; border: 1px solid rgba(225,185,86,.3); background: rgba(0,0,0,.18); }
+    .cc-gold-holder .cc-avatar { color: #392700; background: linear-gradient(135deg,#fff4c4,#e4b94e 55%,#a97818); }
+    .cc-holder-name.gold-plaque.gold-name { min-width: 0; max-width: calc(100% - 40px); padding: 5px 9px; border-radius: 7px; box-shadow: inset 0 1px 0 rgba(255,255,255,.75),0 3px 9px rgba(0,0,0,.28); }
+    .cc-holder-name.gold-plaque.gold-name .plaque-title { display: block; overflow-wrap: anywhere; font-size: 12px; line-height: 1.15; }
+    .cc-open-seat { color: #d5bd83; }
+    @media (max-width: 1050px) { .cc-seating-row { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+    @media (max-width: 640px) { .cc-seating-chart { padding: 10px; gap: 12px; } .cc-seating-row { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; } .cc-seat { padding: 10px; } .cc-seat-role { font-size: 12px; } .cc-table-center strong { font-size: 17px; } }
     .cc-seat { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 4px 18px 4px 18px; border: 1px solid rgba(200, 240, 250, .32); background: rgba(26, 84, 108, .5); }
     .cc-seat.is-filled { border-color: rgba(134, 235, 184, .65); background: linear-gradient(135deg, rgba(70, 150, 170, .5), rgba(28, 86, 110, .55)); }
     .cc-seat.is-vacant { border-style: dashed; background: repeating-linear-gradient(135deg, rgba(255,255,255,.05) 0 6px, transparent 6px 12px), rgba(26, 84, 108, .42); }
@@ -771,6 +795,41 @@
   #landingScreen .bg-cyan-500\/10,
   #landingScreen .bg-cyan-500\/15 { background: #eaf4ff !important; }
   #landingScreen .shadow-\[0\_0\_15px\_rgba\(76\,198\,236\,0\.15\)\] { box-shadow: none !important; }
+
+    /* High Council chamber floor-plan seating */
+    .cc-chamber-map { display:flex; flex-direction:column; gap:18px; padding:clamp(12px,2.5vw,26px); overflow:hidden; background:radial-gradient(ellipse at 50% 42%,rgba(208,164,65,.13),transparent 58%),linear-gradient(145deg,#101810,#1b2619 55%,#101710); }
+    .cc-leadership-row { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.12fr) minmax(0,1fr); align-items:end; gap:clamp(8px,2vw,24px); max-width:900px; width:100%; margin:0 auto; }
+    .cc-leadership-center { transform:translateY(-5px); position:relative; z-index:2; }
+    .cc-leadership-center .cc-seat { min-height:168px; border:2px solid #f2ce70!important; background:linear-gradient(145deg,rgba(117,83,22,.88),rgba(45,42,22,.98))!important; box-shadow:0 0 0 4px rgba(226,181,69,.12),0 0 30px rgba(229,183,71,.22)!important; }
+    .cc-leadership-side .cc-seat { min-height:145px; }
+    .cc-chamber-map .cc-seat { position:relative; display:flex; flex-direction:column; justify-content:flex-start; gap:9px; min-width:0; padding:25px 11px 12px; border-radius:13px 13px 19px 19px; border:1px solid rgba(218,177,83,.62); background:linear-gradient(145deg,rgba(76,65,38,.95),rgba(30,42,28,.98)); box-shadow:inset 0 1px 0 rgba(255,235,174,.22),0 9px 18px rgba(0,0,0,.35); }
+    .cc-chamber-map .cc-seat:before { content:""; position:absolute; left:9px; right:9px; top:5px; height:13px; border:1px solid rgba(255,225,151,.72); border-radius:8px 8px 4px 4px; background:linear-gradient(180deg,#d9b75e,#79551c); box-shadow:inset 0 2px 2px rgba(255,255,255,.28),0 3px 5px rgba(0,0,0,.28); }
+    .cc-chamber-map .cc-seat:after { content:""; position:absolute; left:16px; right:16px; bottom:-5px; height:6px; border-radius:0 0 5px 5px; background:linear-gradient(90deg,#78551d,#e1bd62,#78551d); opacity:.95; }
+    .cc-chamber-map .cc-seat.is-vacant { border-style:solid; border-color:rgba(180,156,101,.42); background:linear-gradient(145deg,rgba(43,48,37,.9),rgba(23,31,24,.96)); }
+    .cc-chamber-map .cc-seat-top { display:flex; flex-direction:column; align-items:center; gap:5px; text-align:center; }
+    .cc-chamber-map .cc-seat-no { display:inline-flex; align-items:center; justify-content:center; min-width:29px; height:22px; padding:0 6px; border-radius:6px; font-weight:900; font-size:10px; }
+    .cc-chamber-map .cc-seat-role { display:block; color:#f5e4b7; font-size:clamp(10px,1vw,13px); line-height:1.25; font-weight:800; text-align:center; overflow-wrap:anywhere; }
+    .cc-chamber-map .cc-holder.cc-gold-holder { justify-content:center; border-color:rgba(244,207,112,.6); background:rgba(0,0,0,.25); }
+    .cc-chamber-map .cc-holder-name.gold-plaque.gold-name { display:inline-flex; align-items:center; justify-content:center; max-width:100%; padding:7px 10px; border:2px solid #fff0a8!important; border-radius:6px; background:linear-gradient(115deg,#fff8d4 0%,#ffdf72 26%,#e5ae32 52%,#fff0a0 76%,#c48b20 100%)!important; color:#211400!important; box-shadow:inset 0 2px 0 #fff, inset 0 -3px 0 rgba(104,63,5,.28),0 4px 12px rgba(0,0,0,.5)!important; }
+    .cc-chamber-map .cc-holder-name.gold-plaque.gold-name .plaque-title { color:#211400!important; font-size:13px!important; font-weight:950!important; line-height:1.2; text-shadow:0 1px 0 #fff!important; }
+    .cc-chamber-map .cc-open-seat { text-align:center; color:#e5ce94; font-size:11px; font-weight:800; letter-spacing:.08em; }
+    .cc-chamber-table { width:min(78%,760px); min-height:110px; margin:4px auto 0; border:2px solid #cda84e; border-radius:48px; background:linear-gradient(135deg,rgba(91,67,25,.94),rgba(36,43,27,.98) 50%,rgba(91,67,25,.94)); box-shadow:inset 0 2px 0 rgba(255,238,181,.24),0 0 0 7px rgba(194,153,60,.08),0 13px 25px rgba(0,0,0,.35); }
+    .cc-perimeter-row { display:grid; gap:clamp(8px,1.5vw,16px); width:100%; margin:0 auto; }
+    .cc-perimeter-first { grid-template-columns:repeat(4,minmax(0,1fr)); max-width:950px; }
+    .cc-perimeter-second { grid-template-columns:repeat(3,minmax(0,1fr)); max-width:720px; }
+    .cc-perimeter-row .cc-seat { min-height:140px; }
+    .cc-seating-footer { margin-top:2px; }
+    @media(max-width:700px) { .cc-chamber-map { gap:14px; } .cc-leadership-row { grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; align-items:stretch; } .cc-leadership-row .cc-seat { min-height:160px; padding:24px 6px 10px; } .cc-leadership-center { transform:none; } .cc-perimeter-first { grid-template-columns:repeat(2,minmax(0,1fr)); } .cc-perimeter-second { grid-template-columns:repeat(2,minmax(0,1fr)); max-width:none; } .cc-chamber-table { width:92%; min-height:88px; } }
+
+    .cc-vote-breakdown { margin-top:12px; padding:12px; border:1px solid rgba(148,163,184,.22); border-radius:12px; background:rgba(2,8,18,.55); }
+    .cc-vote-breakdown-title { margin-bottom:9px; color:#d8bd78; font:700 10px 'JetBrains Mono',monospace; letter-spacing:.18em; }
+    .cc-vote-breakdown-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:7px; }
+    .cc-vote-person { display:flex; align-items:center; justify-content:space-between; gap:8px; min-width:0; padding:8px 10px; border:1px solid rgba(148,163,184,.16); border-radius:8px; background:rgba(15,23,42,.72); }
+    .cc-vote-person-name { min-width:0; color:#f1f5f9; font-size:12px; font-weight:650; overflow-wrap:anywhere; }
+    .cc-vote-person-status { flex-shrink:0; padding:4px 7px; border-radius:6px; font:800 10px 'JetBrains Mono',monospace; letter-spacing:.05em; }
+    .cc-vote-person-aye { color:#a7f3d0; border:1px solid rgba(52,211,153,.45); background:rgba(16,185,129,.16); }
+    .cc-vote-person-nay { color:#fecaca; border:1px solid rgba(248,113,113,.45); background:rgba(239,68,68,.16); }
+    .cc-vote-person-wait { color:#fde68a; border:1px solid rgba(251,191,36,.35); background:rgba(245,158,11,.12); }
 </style>
 
 </head>
@@ -1364,13 +1423,13 @@
           <h3 class="font-display text-xl font-bold text-white">Dispatch New Mission</h3>
           <form id="dispatchForm" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div class="sm:col-span-3">
-              <label class="block font-mono text-[11px] text-slate-400 mb-1">Target Operatives (tick one or more)</label>
+              <label class="block font-mono text-[11px] text-slate-400 mb-1">Target Agents (tick one or more)</label>
               <div class="flex flex-wrap gap-2 mb-2">
                 <button type="button" onclick="selectAllMissionTargets()" class="px-3 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 font-mono text-xs text-cyan-200 cursor-pointer">Select Everyone</button>
                 <button type="button" onclick="clearMissionTargets()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 font-mono text-xs text-slate-300 cursor-pointer">Clear Selection</button>
               </div>
-              <div id="missionTargetUser" role="group" aria-label="Target operatives" onchange="updateMissionTargetCount()" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-72 overflow-y-auto rounded-lg bg-slate-950/60 border border-slate-700 p-2"></div>
-              <p class="font-mono text-[10px] text-slate-400 mt-1"><span id="missionTargetCount" class="text-cyan-300 font-bold">0 selected</span> — tick any operatives (admins and junior admins included), or press Select Everyone.</p>
+              <div id="missionTargetUser" role="group" aria-label="Target agents" onchange="updateMissionTargetCount()" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-72 overflow-y-auto rounded-lg bg-slate-950/60 border border-slate-700 p-2"></div>
+              <p class="font-mono text-[10px] text-slate-400 mt-1"><span id="missionTargetCount" class="text-cyan-300 font-bold">0 selected</span> — select eligible users below your rank, or press Select Everyone.</p>
             </div>
             <div>
               <label class="block font-mono text-[11px] text-slate-400 mb-1">Mission Title</label>
@@ -2941,24 +3000,24 @@
 
     function canJuniorAdminManageTarget(targetUser, actorUser = getCurrentUser()) {
       if (!targetUser || !actorUser || targetUser.id === actorUser.id) return false;
-      if (isAdminUser(targetUser) || isSeniorAdminUser(targetUser)) return false;
-      const actorRank = getRankDetails(actorUser.stars).rankNumber;
-      const targetRank = getRankDetails(targetUser.stars).rankNumber;
-      return targetRank < actorRank;
+      // Junior Admins may manage lower-ranked standard agents, never another admin.
+      if (isAdminUser(targetUser) || isSeniorAdminUser(targetUser) || isJuniorAdminUser(targetUser)) return false;
+      return getRankDetails(targetUser.stars).rankNumber < getRankDetails(actorUser.stars).rankNumber;
     }
 
-    // Rank policy: Director Admin is the highest administrative role.
-    // Senior Admins are subordinate: they cannot edit their own rank or any
-    // Admin/Senior Admin account, and may manage only Junior Admins/operatives.
-    // Junior Admins can manage only lower-ranked non-admin operatives.
+    function canSeniorAdminManageTarget(targetUser, actorUser = getCurrentUser()) {
+      if (!targetUser || !actorUser || targetUser.id === actorUser.id) return false;
+      // Senior Admins may manage lower-ranked Junior Admins and standard agents.
+      if (isAdminUser(targetUser) || isSeniorAdminUser(targetUser)) return false;
+      return getRankDetails(targetUser.stars).rankNumber < getRankDetails(actorUser.stars).rankNumber;
+    }
+
+    // Director Admin retains broad authority; subordinate admins can manage only
+    // eligible users whose ordinary rank is below their own.
     function canChangeUserRank(actorUser, targetUser) {
       if (!actorUser || !targetUser) return false;
-      if (isAdminUser(actorUser)) {
-        return actorUser.id === targetUser.id || !isAdminUser(targetUser);
-      }
-      if (isAdminUser(targetUser) || isSeniorAdminUser(targetUser)) return false;
-      if (actorUser.id === targetUser.id) return false;
-      if (isSeniorAdminUser(actorUser)) return true;
+      if (isAdminUser(actorUser)) return actorUser.id === targetUser.id || !isAdminUser(targetUser);
+      if (isSeniorAdminUser(actorUser)) return canSeniorAdminManageTarget(targetUser, actorUser);
       if (isJuniorAdminUser(actorUser)) return canJuniorAdminManageTarget(targetUser, actorUser);
       return false;
     }
@@ -4623,6 +4682,7 @@
 
       updateTabNotificationDots();
       applyTabVisibility();
+      if (tabName === "cmd") renderAssignmentCmd();
       if (tabName === "activity") renderActivityMonitor();
       if (tabName === "sitecontrol") { renderSiteControlPanel(); renderSiteReopenRequests(); }
       if (tabName === "sitecontrol") renderSiteControlPanel();
@@ -4723,7 +4783,7 @@
       renderRankings(admin, juniorAdmin);
       renderMyAssignments(user);
       renderHighCouncil(user, admin);
-      if (admin || juniorAdmin) {
+      if (admin || juniorAdmin || isSeniorAdminUser(user)) {
         renderAssignmentCmd();
       }
       if (admin) {
@@ -5079,17 +5139,9 @@
         const canManage = canChangeUserRank(actor, u);
         const maxAllowedRankForActor = admin ? ranksList.length : Math.max(1, actorRank - 1);
 
-        const roleBadge = isAdminUser(u)
-          ? `<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 font-mono text-[10px] font-bold">ADMIN</span>`
-          : isSeniorAdminUser(u)
-          ? `<span class="px-2 py-0.5 rounded bg-lime-400/20 text-lime-200 border border-lime-300/50 font-mono text-[10px] font-bold">SENIOR ADMIN</span>`
-          : isJuniorAdminUser(u)
-          ? `<span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 font-mono text-[10px] font-bold">JUNIOR ADMIN</span>`
-          : "";
-
         const rankOptions = ranksList
           .map((rk, rIdx) => ({ rk, rankNumber: rIdx + 1 }))
-          .filter(item => (admin && ((!isAdminUser(u) && !isSeniorAdminUser(u)) || isSelf)) || (seniorAdminActor && !isSelf && !isAdminUser(u) && !isSeniorAdminUser(u) && item.rankNumber <= maxAllowedRankForActor) || (juniorAdmin && item.rankNumber <= maxAllowedRankForActor))
+          .filter(item => (admin && ((!isAdminUser(u) && !isSeniorAdminUser(u)) || isSelf)) || (canManage && !isSelf && !admin && item.rankNumber <= maxAllowedRankForActor))
           .map(({ rk, rankNumber }) => `<option value="${rankNumber}" ${rankNumber === r.rankNumber ? "selected" : ""}>R${rankNumber}: ${escapeHtml(rk.title)}</option>`)
           .join("");
 
@@ -5142,7 +5194,7 @@
                       </select>
                     </div>
                   </div>`
-                : juniorAdmin && !isSelf && u.id !== "admin_graham"
+                : juniorAdmin && canManage && !isSelf && u.id !== "admin_graham"
                 ? `<div class="pt-2 border-t border-slate-800/80 flex flex-wrap items-center gap-2">
                     <span class="font-mono text-[11px] text-slate-400">⚖ Junior Admins can request a demotion (Admins approve):</span>
                     <button type="button" onclick="adjustStars('${u.id}', -1)" class="px-2.5 py-1.5 rounded-lg bg-red-500/15 hover:bg-red-500/25 border border-red-500/40 font-mono text-xs text-red-300 cursor-pointer">Request −1 ★</button>
@@ -5300,7 +5352,7 @@
       const maxCap = fullAdmin ? getMaxStars() : Math.max(1, (actorRank - 1) * 5);
 
       const nextStars = Math.max(1, Math.min(maxCap, (Number(target.stars) || 1) + Number(delta)));
-      if (!fullAdmin && nextStars < (Number(target.stars) || 1)) {
+      if (isJuniorAdminUser(actor) && nextStars < (Number(target.stars) || 1)) {
         await requestDemotion(actor, target, nextStars);
         return;
       }
@@ -5327,7 +5379,7 @@
       const maxCap = fullAdmin ? getMaxStars() : Math.max(1, (actorRank - 1) * 5);
 
       const proposedStars = Math.max(1, Math.min(maxCap, rawVal));
-      if (!fullAdmin && proposedStars < (Number(target.stars) || 1)) {
+      if (isJuniorAdminUser(actor) && proposedStars < (Number(target.stars) || 1)) {
         await requestDemotion(actor, target, proposedStars);
         return;
       }
@@ -5356,7 +5408,7 @@
 
       const oldRank = getRankDetails(target.stars).rankNumber;
       const proposedStars = (desiredRank - 1) * 5 + 1;
-      if (!fullAdmin && proposedStars < (Number(target.stars) || 1)) {
+      if (isJuniorAdminUser(actor) && proposedStars < (Number(target.stars) || 1)) {
         await requestDemotion(actor, target, proposedStars);
         return;
       }
@@ -5577,7 +5629,7 @@
 
       const seatsList = document.getElementById("councilSeatsList");
       if (seatsList) {
-        seatsList.innerHTML = COUNCIL_ROLES_META.map((roleName, idx) => {
+        const renderSeat = (roleName, idx) => {
           const holders = users.filter(u => Array.isArray(u.councilRoles) && u.councilRoles.includes(roleName));
           const encodedRole = encodeURIComponent(roleName);
           return `
@@ -5586,7 +5638,7 @@
               <div class="cc-seat-body">
                 ${
                   holders.length > 0
-                    ? holders.map(h => `<span class="cc-holder">${councilAvatar(h.username)}<span class="cc-holder-name">${userNamePlaquesHtml(h)}</span>${
+                    ? holders.map(h => `<span class="cc-holder cc-gold-holder">${councilAvatar(h.username)}<span class="cc-holder-name gold-plaque gold-name"><span class="plaque-title">${userNamePlaquesHtml(h)}</span></span>${
                         admin ? `<button type="button" onclick="removeCouncilSeat('${encodedRole}', '${h.id}')" class="cc-x" title="Remove from this seat">✕</button>` : ""
                       }</span>`).join("")
                     : `<span class="cc-open-seat">◇ OPEN SEAT</span>`
@@ -5601,7 +5653,30 @@
                   : ""
               }
             </div>`;
-        }).join("");
+        };
+        const seatFor = role => renderSeat(role, COUNCIL_ROLES_META.indexOf(role));
+        const presidentSeat = seatFor("KGIA Chapter President of Kurtis Country");
+        const speakerSeat = seatFor("KGIA Speaker of the Council");
+        const operationsSeat = seatFor("KGIA Director of Operations");
+        const otherRoles = COUNCIL_ROLES_META.filter(role => ![
+          "KGIA Chapter President of Kurtis Country",
+          "KGIA Speaker of the Council",
+          "KGIA Director of Operations"
+        ].includes(role));
+        const outerSeats = otherRoles.map(seatFor);
+        seatsList.innerHTML = `
+          <div class="cc-seating-chart cc-chamber-map">
+            <div class="cc-seating-caption">KGIA · HIGH COUNCIL CHAMBER</div>
+            <div class="cc-leadership-row">
+              <div class="cc-leadership-side">${presidentSeat}</div>
+              <div class="cc-leadership-center">${speakerSeat}</div>
+              <div class="cc-leadership-side">${operationsSeat}</div>
+            </div>
+            <div class="cc-table-center cc-chamber-table"><span class="cc-table-emblem">KGIA</span><strong>COUNCIL TABLE</strong><small>10 SEATS · PRESIDING CHAIR AT CENTRE</small></div>
+            <div class="cc-perimeter-row cc-perimeter-first">${outerSeats.slice(0,4).join("")}</div>
+            <div class="cc-perimeter-row cc-perimeter-second">${outerSeats.slice(4).join("")}</div>
+            <div class="cc-seating-caption cc-seating-footer">SEATING PLAN · LEADERSHIP ORDER</div>
+          </div>`;
       }
 
       const resList = document.getElementById("councilResolutionsList");
@@ -5642,8 +5717,17 @@
                 <div class="cc-split" title="Votes so far"><i class="cc-aye" style="width:${(ayeCount / denom) * 100}%"></i><i class="cc-nay" style="width:${(nayCount / denom) * 100}%"></i></div>
                 <div class="cc-dots">${voters.map(v => {
                   const vv = votesObj[v.id];
-                  return `<span title="${escapeHtml(v.username)}: ${vv || "waiting"}">${councilAvatar(v.username, vv === "AYE" ? "cc-v-aye" : vv === "NAY" ? "cc-v-nay" : "cc-v-wait")}</span>`;
+                  return `<span title="${escapeHtml(v.username)}: ${vv || "WAITING"}">${councilAvatar(v.username, vv === "AYE" ? "cc-v-aye" : vv === "NAY" ? "cc-v-nay" : "cc-v-wait")}</span>`;
                 }).join("")}</div>
+                <div class="cc-vote-breakdown">
+                  <div class="cc-vote-breakdown-title">INDIVIDUAL VOTES</div>
+                  <div class="cc-vote-breakdown-grid">${voters.map(v => {
+                    const vv = votesObj[v.id];
+                    const voteLabel = vv === "AYE" ? "AYE" : vv === "NAY" ? "NAY" : "AWAITING";
+                    const voteClass = vv === "AYE" ? "cc-vote-person-aye" : vv === "NAY" ? "cc-vote-person-nay" : "cc-vote-person-wait";
+                    return `<div class="cc-vote-person"><span class="cc-vote-person-name">${escapeHtml(v.username)}</span><span class="cc-vote-person-status ${voteClass}">${voteLabel}</span></div>`;
+                  }).join("")}</div>
+                </div>
                 ${
                   isOpen
                     ? `<div class="font-mono text-[11px] text-slate-200">Voted ${voters.length - pending.length}/${voters.length} council members${
@@ -5753,7 +5837,7 @@
     }
 
     // =========================================================
-    // TAB 05: ASSIGNMENT COMMAND (ADMIN & JUNIOR ADMIN)
+    // TAB 05: ASSIGNMENT COMMAND (ADMIN, SENIOR ADMIN & JUNIOR ADMIN)
     // =========================================================
     function setMissionDurationPreset(mins) {
       const inp = document.getElementById("missionDurationMinutes");
@@ -5787,38 +5871,49 @@
       renderDemotionPanel();
       const actor = getCurrentUser();
       const fullAdmin = isAdminUser(actor);
+      const seniorAdmin = isSeniorAdminUser(actor);
       const juniorAdmin = isJuniorAdminUser(actor);
+      const actorRank = actor ? getRankDetails(actor.stars).rankNumber : 1;
 
       const roleTag = document.getElementById("cmdPanelRoleTag");
       if (roleTag) {
         roleTag.textContent = fullAdmin
           ? "DIRECTOR ADMINISTRATIVE TASK DISPATCHER"
-          : "JUNIOR ADMIN TASK DISPATCHER (LOWER-RANK OPERATIVES ONLY)";
+          : seniorAdmin
+          ? "SENIOR ADMIN TASK DISPATCHER (ALL LOWER-RANK USERS)"
+          : "JUNIOR ADMIN TASK DISPATCHER (LOWER-RANK AGENTS ONLY)";
       }
 
       const targetBox = document.getElementById("missionTargetUser");
       if (targetBox) {
-        // Assignment dispatch is available to Admins and Junior Admins for the full roster.
-        const eligibleUsers = (appState.users || []).slice();
+        const eligibleUsers = (appState.users || []).filter(u => {
+          if (fullAdmin) return true;
+          const lowerRank = getRankDetails(u.stars).rankNumber < actorRank;
+          if (!lowerRank || !actor || u.id === actor.id || isAdminUser(u) || isSeniorAdminUser(u)) return false;
+          return seniorAdmin || (juniorAdmin && !isJuniorAdminUser(u));
+        });
         const ownerId = actor ? actor.id : "";
         const sig = eligibleUsers
-          .map(u => `${u.id}|${u.username}|${getRankDetails(u.stars).rankNumber}|${isAdminUser(u) ? "A" : isJuniorAdminUser(u) ? "J" : "O"}`)
+          .map(u => `${u.id}|${u.username}|${getRankDetails(u.stars).rankNumber}|${isAdminUser(u) ? "A" : isSeniorAdminUser(u) ? "S" : isJuniorAdminUser(u) ? "J" : "O"}`)
           .join(";") + "#" + ownerId;
         if (targetBox.dataset.sig !== sig) {
           // keep the ticks while the same person is working; start clean for a different login
           const checked = new Set(targetBox.dataset.owner === ownerId ? getSelectedMissionTargetIds() : []);
           targetBox.dataset.owner = ownerId;
           targetBox.dataset.sig = sig;
-          targetBox.innerHTML = eligibleUsers
-            .map(u => {
-              const r = getRankDetails(u.stars);
-              const isA = isAdminUser(u);
-              const isJ = !isA && isJuniorAdminUser(u);
-              const roleLabel = isA ? "ADMIN" : isJ ? "JUNIOR ADMIN" : "OPERATIVE";
-              const roleClass = isA ? "mt-admin" : isJ ? "mt-junior" : "mt-op";
-              return `<label class="mt-row"><input type="checkbox" value="${escapeHtml(u.id)}" ${checked.has(u.id) ? "checked" : ""}><span class="mt-name">${userNamePlaquesHtml(u)}</span><span class="mt-role ${roleClass}">${roleLabel}</span><span class="mt-rank">R${r.rankNumber}</span></label>`;
-            })
-            .join("");
+          targetBox.innerHTML = eligibleUsers.length
+            ? eligibleUsers
+                .map(u => {
+                  const r = getRankDetails(u.stars);
+                  const isA = isAdminUser(u);
+                  const isS = isSeniorAdminUser(u);
+                  const isJ = !isA && !isS && isJuniorAdminUser(u);
+                  const roleLabel = isA ? "ADMIN" : isS ? "SENIOR ADMIN" : isJ ? "JUNIOR ADMIN" : "AGENT";
+                  const roleClass = isA ? "mt-admin" : isS ? "mt-admin" : isJ ? "mt-junior" : "mt-op";
+                  return `<label class="mt-row"><input type="checkbox" value="${escapeHtml(u.id)}" ${checked.has(u.id) ? "checked" : ""}><span class="mt-name">${userNamePlaquesHtml(u)}</span><span class="mt-role ${roleClass}">${roleLabel}</span><span class="mt-rank">R${r.rankNumber}</span></label>`;
+                })
+                .join("")
+            : `<div class="col-span-full text-center py-4 font-mono text-xs text-slate-400">No eligible agents are currently ranked below you. Check that agent ranks are set correctly, then reopen Assignment Cmd.</div>`;
           updateMissionTargetCount();
         }
       }
@@ -7205,17 +7300,20 @@
         });
       }
 
-      // 3. Mission Dispatch Form (Director Admin & Rank-Restricted Junior Admin)
+      // 3. Mission Dispatch Form (Director, Senior & Rank-Restricted Junior Admins)
       const dispatchForm = document.getElementById("dispatchForm");
       if (dispatchForm) {
         dispatchForm.addEventListener("submit", async (e) => {
           e.preventDefault();
           const fullAdmin = isAdminUser();
+          const seniorAdmin = isSeniorAdminUser();
           const juniorAdmin = isJuniorAdminUser();
-          if (!fullAdmin && !juniorAdmin) {
-            showToast("ACCESS DENIED: Admin or Junior Admin clearance required.", "error");
+          if (!fullAdmin && !seniorAdmin && !juniorAdmin) {
+            showToast("ACCESS DENIED: Admin, Senior Admin, or Junior Admin clearance required.", "error");
             return;
           }
+          const dispatcher = getCurrentUser();
+          const dispatcherRank = dispatcher ? getRankDetails(dispatcher.stars).rankNumber : 1;
           const targetUserIds = getSelectedMissionTargetIds();
           const title = document.getElementById("missionTitle").value.trim();
           const stars = Math.max(1, Math.min(20, Number(document.getElementById("missionStars").value) || 5));
@@ -7236,11 +7334,20 @@
             showToast("One or more selected operatives could not be found. Please review your selection.", "error");
             return;
           }
+          const permittedRecipients = recipients.filter(recipient => {
+            if (fullAdmin) return true;
+            const lowerRank = getRankDetails(recipient.stars).rankNumber < dispatcherRank;
+            if (!lowerRank || recipient.id === dispatcher.id || isAdminUser(recipient) || isSeniorAdminUser(recipient)) return false;
+            return seniorAdmin || (juniorAdmin && !isJuniorAdminUser(recipient));
+          });
+          if (permittedRecipients.length !== recipients.length) {
+            showToast("You can assign missions only to eligible users below your rank.", "error");
+            return;
+          }
 
           const now = Date.now();
-          const dispatcher = getCurrentUser();
           const missionId = "mission_" + now + "_" + Math.random().toString(36).slice(2, 8);
-          recipients.forEach((recipient, idx) => {
+          permittedRecipients.forEach((recipient, idx) => {
             appState.assignments.unshift({
               id: "assign_" + now + "_" + idx + "_" + Math.random().toString(36).slice(2, 8),
               missionId,
